@@ -157,9 +157,7 @@ function ObjectBuyersV2({ className, isLoading = false, ...props }: ObjectBuyers
             <TableCell column="need" helpIcon={false} role="head" type="text" width="fill">
               Потребность
             </TableCell>
-            <TableCell column="buyer" helpIcon={false} role="head" type="text" width={buyerColumnWidth}>
-              СПН
-            </TableCell>
+            <TableCell column="buyer" helpIcon={false} instance1={false} role="head" type="text" width={buyerColumnWidth} />
           </TableRow>
           {visibleNeeds.map((need) => (
             <TableRow key={need.text}>

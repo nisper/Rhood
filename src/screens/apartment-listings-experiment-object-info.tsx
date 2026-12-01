@@ -24,8 +24,6 @@ type ExperimentObjectInfoProps = React.ComponentProps<"article"> & {
 type ExperimentObjectInfoData = {
   address: string;
   author: string;
-  buyerCount: number;
-  commentCount: number;
   constructionYear?: number | null;
   description?: string | null;
   imageSrc: string;
@@ -112,26 +110,25 @@ function ExperimentObjectInfo({ className, data, onClose, presentation = "inline
   return (
     <article
       className={cn(
-        "w-[884px] overflow-hidden bg-[var(--rh-theme-fill-contrast-static)]",
+        "w-full min-w-0 overflow-hidden bg-[var(--rh-theme-fill-contrast-static)]",
         className,
       )}
       {...props}
     >
-      <ExperimentObjectInfoHeader />
-
-      <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-6">
-        <main className="grid min-w-0 gap-8 pb-6 pt-3">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_320px] items-start gap-0">
+        <main className="grid w-full min-w-0 gap-8 px-4 pb-6 pt-6 [&>*]:w-full [&>*]:min-w-0">
           <ObjectGallery data={data} />
-          {data ? <ExperimentObjectBuyers buyerCount={data.buyerCount} /> : <ObjectBuyersV2 />}
+          <ExperimentObjectInfoHeader />
+          <ObjectBuyersV2 />
           <section className="grid gap-4" aria-labelledby="object-description">
-            <h2 className="rh-typography-h4" id="object-description">Описание</h2>
+            <h2 className="rh-typography-h4-sans" id="object-description">Описание</h2>
             <ExpandableContent collapsedHeight={100}>
               <p className="rh-typography-b1 whitespace-pre-wrap text-[var(--rh-theme-text-neutral-primary)]">
                 {data ? data.description || "Описание не указано" : objectDescription}
               </p>
             </ExpandableContent>
           </section>
-          <Comments comments={data ? [] : undefined} title={data ? `Комментарии (${data.commentCount})` : undefined} />
+          <Comments title="Комментарии (3)" />
         </main>
 
         <ExperimentObjectInfoSidebar
@@ -163,27 +160,10 @@ function ExperimentObjectInfoHeader() {
   );
 }
 
-function ExperimentObjectBuyers({ buyerCount }: { buyerCount: number }) {
-  const lastTwoDigits = buyerCount % 100;
-  const lastDigit = buyerCount % 10;
-  const buyerLabel = lastTwoDigits >= 11 && lastTwoDigits <= 14
-    ? "покупателей"
-    : lastDigit === 1 ? "покупатель" : lastDigit >= 2 && lastDigit <= 4 ? "покупателя" : "покупателей";
-
-  return (
-    <section aria-labelledby="object-buyers" className="grid gap-4">
-      <h2 className="rh-typography-h4" id="object-buyers">
-        {buyerCount ? `${buyerCount} ${buyerLabel} с точным совпадением` : "Покупателей с точным совпадением нет"}
-      </h2>
-      {buyerCount > 0 && <p className="rh-typography-b1 text-[var(--rh-theme-text-neutral-secondary)]">Детали потребностей недоступны</p>}
-    </section>
-  );
-}
-
 function ObjectGallery({ data }: { data?: ExperimentObjectInfoData }) {
   return (
     <section className="grid gap-2" aria-label="Галерея объекта">
-      <div className="aspect-video overflow-hidden bg-[var(--rh-theme-fill-neutral)]">
+      <div className="aspect-video overflow-hidden rounded-[var(--rh-sizing-border-radius-lg)] bg-[var(--rh-theme-fill-neutral)]">
         <img alt={data ? `Фото объекта: ${data.address}` : "Фотография объекта"} className="size-full object-cover" src={data?.imageSrc ?? galleryImage} />
       </div>
     </section>
@@ -194,11 +174,40 @@ function ExperimentObjectInfoSidebar({ callStatus, data, onCallStatusChange }: {
   const statuses = ["Не выбрано", "Не отвечает", "Думает", "Отказ", "Другое АН"];
 
   return (
-    <aside className="sticky top-0 grid min-w-0 gap-5 px-3 pb-5" aria-label="Сводка объекта">
-      <div className="flex flex-wrap gap-2 pt-3">
+    <aside className="sticky top-0 grid min-w-0 gap-5 px-3 pb-5 pt-6" aria-label="Сводка объекта">
+      <section className="grid gap-2" aria-label="Цена объекта">
+        <div className="flex flex-wrap items-start gap-2">
+          <div>
+            <p className="rh-typography-h3 text-[var(--rh-theme-text-neutral-primary)]">{data ? formatRubles(data.price) : "5 700 000 ₽"}</p>
+            <p className="rh-typography-b1 text-[var(--rh-theme-text-neutral-secondary)]">{data ? `${formatRubles(data.pricePerArea)}/${data.pricePerAreaUnit}` : "136 038 ₽/м²"}</p>
+          </div>
+          {(!data || data.priceTrend) && <span className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-[var(--rh-sizing-border-radius-md)] bg-[var(--rh-theme-fill-error-light)] text-[var(--rh-theme-text-error)]" title={data?.priceTrend === "down" ? "Цена снизилась" : "Цена выросла"}>
+            {data?.priceTrend === "down" ? <ChevronDown aria-hidden="true" className="size-5" strokeWidth={2} /> : <ChevronUp aria-hidden="true" className="size-5" strokeWidth={2} />}
+          </span>}
+        </div>
+      </section>
+      <section className="-mt-2 grid gap-2" aria-labelledby="object-summary">
+        <h2 className="rh-typography-b1-med" id="object-summary">{data ? `${data.specs}${data.constructionYear ? `, ${data.constructionYear} год` : ""}` : "41,9 м², 1к квартира, этаж 15/16, 2015 год"}</h2>
+      </section>
+      <section aria-label="Расположение объекта" className="grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3">
+        <a
+          aria-label="Открыть расположение объекта на карте"
+          className="block size-12 cursor-pointer overflow-hidden rounded-[var(--rh-sizing-border-radius-md)]"
+          href={`https://yandex.ru/maps/?text=${encodeURIComponent(data?.address ?? "Тюмень, улица Василия Малкова, 21")}`}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <img
+            alt=""
+            className="size-full scale-[6.5] object-cover"
+            src="/Rhood/assets/object-location-map.png"
+          />
+        </a>
+        <p className="rh-typography-b1 min-w-0">{data?.address ?? "Тюмень, улица Василия Малкова, 21"}</p>
+      </section>
+      {(!data || data.renovationType) && <div className="flex flex-wrap gap-2">
         {data ? (
           <>
-            <Chip appearance="muted" color="neutral" icon={false} remove={false} size="sm">{data.status}</Chip>
             {data.renovationType && <Chip appearance="muted" color="neutral" icon={false} remove={false} size="sm">{data.renovationType}</Chip>}
           </>
         ) : (
@@ -208,27 +217,27 @@ function ExperimentObjectInfoSidebar({ callStatus, data, onCallStatusChange }: {
             <Chip appearance="muted" color="neutral" icon={false} remove={false} size="sm">Предчистовая отделка</Chip>
           </>
         )}
-      </div>
-
-      <section className="grid gap-2" aria-labelledby="object-summary">
-        <h2 className="rh-typography-b1" id="object-summary">{data ? `${data.specs}${data.constructionYear ? `, ${data.constructionYear} год` : ""}` : "41,9 м², 1к квартира, этаж 15/16, 2015 год"}</h2>
-        {data && <p className="rh-typography-b1">{data.address}</p>}
-        <div className="flex flex-wrap items-start gap-2">
-          <div>
-            <p className="text-[24px] font-semibold leading-8 tracking-[-0.24px] text-[var(--rh-theme-text-neutral-primary)]">{data ? formatRubles(data.price) : "5 700 000 ₽"}</p>
-            <p className="rh-typography-b1 text-[var(--rh-theme-text-neutral-secondary)]">{data ? `${formatRubles(data.pricePerArea)}/${data.pricePerAreaUnit}` : "136 038 ₽/м²"}</p>
-          </div>
-          {(!data || data.priceTrend) && <span className="mt-1 flex size-6 shrink-0 items-center justify-center bg-[var(--rh-theme-fill-error-light)] text-[var(--rh-theme-text-error)]" title={data?.priceTrend === "down" ? "Цена снизилась" : "Цена выросла"}>
-            {data?.priceTrend === "down" ? <ChevronDown aria-hidden="true" className="size-5" strokeWidth={2} /> : <ChevronUp aria-hidden="true" className="size-5" strokeWidth={2} />}
-          </span>}
-        </div>
-      </section>
+      </div>}
 
       <section className="grid gap-3" aria-label="Контакт продавца">
-        <div className="grid gap-0.5">
-          <p className="rh-typography-b1"><a className="cursor-pointer text-[var(--rh-theme-text-brand)] underline" href={data?.sourceHref ?? "https://domclick.ru"} rel="noreferrer" target="_blank">{data?.source ?? "Домклик"}</a>, {data?.author ?? "Частное лицо"}</p>
-          <p className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">{data ? `Опубликован: ${data.publishedAt}` : "Последний звонок 15 ч 20 мин назад"}</p>
-        </div>
+        <dl className="grid gap-1">
+          <div className="flex items-start justify-between gap-2">
+            <dt className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">Источник</dt>
+            <dd className="rh-typography-b2 text-right"><a className="cursor-pointer text-[var(--rh-theme-text-brand)] underline" href={data?.sourceHref ?? "https://domclick.ru"} rel="noreferrer" target="_blank">{data?.source ?? "Домклик"}</a></dd>
+          </div>
+          <div className="flex items-start justify-between gap-2">
+            <dt className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">Продавец</dt>
+            <dd className="rh-typography-b2 text-right">{data?.author ?? "Частное лицо"}</dd>
+          </div>
+          <div className="flex items-start justify-between gap-2">
+            <dt className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">{data ? "Опубликовано" : "Последний звонок"}</dt>
+            <dd className="rh-typography-b2 text-right">{data?.publishedAt ?? "15 ч 20 мин назад"}</dd>
+          </div>
+          <div className="flex items-start justify-between gap-2">
+            <dt className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">Звонок</dt>
+            <dd className="rh-typography-b2 text-right text-[var(--rh-theme-text-neutral-secondary)]">Еще не звонили из Rhood</dd>
+          </div>
+        </dl>
         <Button
           className="w-full"
           endIcon={false}

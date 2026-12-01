@@ -118,7 +118,7 @@ function PrototypeHome() {
   ];
 
   return (
-    <main className="flex min-h-svh items-center justify-center bg-[var(--rh-theme-surface-neutral-ultra-dark)] text-[var(--rh-theme-text-neutral-primary-contrast)] uppercase">
+    <main className="flex min-h-svh items-center justify-center bg-[var(--rh-theme-surface-neutral-ultra-dark)] text-[var(--rh-theme-text-neutral-primary-contrast)]">
       <div className="rhood-layout-container">
         <div className="flex flex-col items-center gap-10 text-center">
           <header>
@@ -133,7 +133,7 @@ function PrototypeHome() {
                 <h2 className="rh-typography-b1-med w-full text-right text-[var(--rh-theme-text-neutral-primary-contrast)] opacity-60">
                   {section.title}
                 </h2>
-                <ul aria-label={section.title} className="flex w-full flex-col items-start gap-2 text-left">
+                <ul aria-label={section.title} className="flex w-full flex-col items-start gap-2 text-left uppercase">
                   {section.items.map((item) => (
                     <li key={item.href}>
                       <a

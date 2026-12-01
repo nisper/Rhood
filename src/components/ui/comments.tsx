@@ -52,7 +52,7 @@ function Comments({
 }: CommentsProps) {
   return (
     <section className={cn("grid w-full gap-8", className)} {...props}>
-      <h2 className="rh-typography-h4">{title}</h2>
+      <h2 className="rh-typography-h4-sans">{title}</h2>
 
       <div className="grid gap-5">
         <div className="flex items-start gap-3">

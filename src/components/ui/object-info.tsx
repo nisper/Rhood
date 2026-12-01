@@ -101,6 +101,22 @@ function ObjectInfo({ className, onClose, phone, presentation = "inline", source
       <div className="grid grid-cols-[minmax(0,564px)_320px] items-start">
         <main className="grid min-w-0 gap-8 px-4 pb-6 pt-3">
           <ObjectGallery />
+          <section aria-label="Расположение объекта" className="grid gap-2 py-3">
+            <a
+              aria-label="Открыть расположение объекта на карте"
+              className="block cursor-pointer overflow-hidden rounded-[var(--rh-sizing-island-border-radius)]"
+              href={`https://yandex.ru/maps/?text=${encodeURIComponent("Тюмень, улица Василия Малкова, 21")}`}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <img
+                alt="Карта расположения объекта"
+                className="h-[120px] w-full object-cover"
+                src="/Rhood/assets/object-location-map.png"
+              />
+            </a>
+            <p className="rh-typography-b1">Тюмень, улица Василия Малкова, 21</p>
+          </section>
           <ObjectBuyersV2 />
           <section className="grid gap-4" aria-labelledby="object-description">
             <h2 className="rh-typography-h4" id="object-description">Описание</h2>

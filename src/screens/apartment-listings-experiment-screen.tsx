@@ -10,6 +10,7 @@ import {
   Plus,
   Phone,
   Table2,
+  User,
 } from "lucide-react";
 import * as React from "react";
 
@@ -361,8 +362,6 @@ function getObjectInfoData(listing: (typeof listings)[number]) {
   return {
     address: listing.address,
     author: listing.clientName ?? "Частное лицо",
-    buyerCount: listing.buyerDemandAvailableCount ?? 0,
-    commentCount: listing._count.comments,
     constructionYear: "constructionYear" in listing ? listing.constructionYear : null,
     description: listing.description,
     imageSrc: getListingImage(listing),
@@ -1105,7 +1104,13 @@ function ListingsList({
                 <span className={cn("block rh-typography-b2", selected || viewedListingIds.has(listing.id) ? "text-[var(--rh-theme-text-neutral-primary)]" : "text-[var(--rh-theme-text-neutral-secondary)]", selected && "font-semibold")}>{getSpecs(listing)}</span>
                 <span className="block truncate rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">{listing.address}</span>
               </span>
-              <span className={cn("rh-typography-b2 tabular-nums whitespace-nowrap", selected ? "text-[var(--rh-theme-text-neutral-primary)]" : "text-[var(--rh-theme-text-neutral-secondary)]")}>{formatNumber(getPrice(listing))} ₽</span>
+              <span className="flex items-center justify-end gap-4 whitespace-nowrap">
+                <span className="rh-typography-b2 inline-flex items-center gap-1 text-[var(--rh-theme-text-neutral-secondary)]">
+                  <User aria-hidden="true" className="size-4 shrink-0" />
+                  {listing.buyerDemandAvailableCount ?? 0}
+                </span>
+                <span className={cn("rh-typography-b2 tabular-nums whitespace-nowrap", selected ? "text-[var(--rh-theme-text-neutral-primary)]" : "text-[var(--rh-theme-text-neutral-secondary)]")}>{formatNumber(getPrice(listing))} ₽</span>
+              </span>
             </button>
           </div>
         </div>;
@@ -1127,6 +1132,7 @@ function getObjectCountLabel(count: number) {
 
   return `${count} ${noun}`;
 }
+
 
 function MyListingsTable({
   className,
@@ -1713,7 +1719,7 @@ export function ApartmentListingsExperimentScreen({
             className={cn(
               "min-w-0",
               (cardsView || isMyListings || isArchive) && "mt-3",
-              !cardsView && !isMyListings && !isArchive && "grid grid-cols-[minmax(0,1fr)_884px] items-stretch gap-6 px-[var(--rh-sizing-layout-edge-to-edge-wrapper)]",
+              !cardsView && !isMyListings && !isArchive && "grid grid-cols-[minmax(0,1fr)_884px] items-stretch gap-0 px-[var(--rh-sizing-layout-edge-to-edge-wrapper)]",
             )}
           >
             {cardsView ? (
@@ -1766,7 +1772,7 @@ export function ApartmentListingsExperimentScreen({
                   </footer>
                 </div>
                 {activePreviewListing && (
-                  <aside aria-label="Информация об объекте" className="sticky top-0 max-h-dvh self-start overflow-y-auto pt-6">
+                  <aside aria-label="Информация об объекте" className="sticky top-0 max-h-dvh self-start overflow-y-auto">
                     <ExperimentObjectInfo
                       data={getObjectInfoData(activePreviewListing)}
                       key={activePreviewListing.id}
