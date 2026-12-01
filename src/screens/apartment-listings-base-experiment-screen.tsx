@@ -1,31 +1,25 @@
 import * as React from "react";
-import { Map, Minus, Plus, X } from "lucide-react";
 import { MainHeader } from "@/components/ui/main-header";
 import { ObjectFilter, type ObjectFilterValues } from "@/components/ui/object-filter";
-import { ObjectCard } from "@/components/ui/object-card";
-import { MapPriceTag } from "@/components/ui/map-price-tag";
-import { IconButton } from "@/components/ui/icon-button";
-import { Button } from "@/components/ui/button";
-import { ObjectInfo } from "@/components/ui/object-info";
+import { ExperimentalObjectCard as ObjectCard } from "@/screens/experimental-object-card";
+import { Pagination } from "@/components/ui/pagination";
+import { Footer } from "@/components/ui/footer";
 import flatListings from "@/data/mock/real-estate-flat-listings.json";
 import houseListings from "@/data/mock/real-estate-house-listings.json";
 import landListings from "@/data/mock/real-estate-land-listings.json";
 import "./apartment-listings-base-experiment.css";
 
 const photos = ["object-gallery-2.png", "object-gallery-3.png", "object-gallery-4.png", "obj-livingroom.jpg"];
+const pageSize = 20;
 const sources: Record<string, string> = { AVITO: "Авито", CIAN: "Циан", DOMCLICK: "Домклик", YANDEX: "Яндекс Недвижимость" };
 const datasets = { "Квартиры": flatListings, "Дома": houseListings, "Участки": landListings };
 type Listing = (typeof flatListings)[number] | (typeof houseListings)[number] | (typeof landListings)[number];
-const rubles = (value: number) => value >= 1_000_000 ? `${Number((value / 1_000_000).toFixed(2)).toLocaleString("ru-RU")} млн ₽` : `${value.toLocaleString("ru-RU")} ₽`;
+const rubles = (value: number) => `${value.toLocaleString("ru-RU")} ₽`;
 
 export function ApartmentListingsBaseExperimentScreen() {
   const [propertyType, setPropertyType] = React.useState<keyof typeof datasets>("Квартиры");
   const [filters, setFilters] = React.useState<ObjectFilterValues | null>(null);
-  const [selected, setSelected] = React.useState<Listing | null>(null);
-  const [hovered, setHovered] = React.useState<string | null>(null);
-  const [mapOpen, setMapOpen] = React.useState(false);
-  const [zoom, setZoom] = React.useState(1);
-  const [limit, setLimit] = React.useState(18);
+  const [currentPage, setCurrentPage] = React.useState(1);
   const listings = datasets[propertyType].filter((listing) => {
     if (!filters) return true;
     if (filters.roominess.length && !filters.roominess.some((room) => room === "Студия" ? listing.roomCount === 0 : room === "4+" ? (listing.roomCount ?? 0) >= 4 : listing.roomCount === Number(room))) return false;
@@ -38,7 +32,8 @@ export function ApartmentListingsBaseExperimentScreen() {
     if (filters.city.length && !filters.city.some(city => listing.address.toLowerCase().includes(city.toLowerCase()))) return false;
     return true;
   });
-  const visible = listings.slice(0, limit);
+  const totalPages = Math.ceil(listings.length / pageSize);
+  const visible = listings.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   return (
     <div className="base-experiment">
       <MainHeader contentWidth="full" logoHref="/Rhood/" navItems={[
@@ -48,8 +43,8 @@ export function ApartmentListingsBaseExperimentScreen() {
       ]} />
       <div className="base-experiment-filters">
         <ObjectFilter contentWidth="none" filters={["propertyType", "roominess", "area", "price", "source", "author"]}
-          propertyType={propertyType} onPropertyTypeChange={value => { setPropertyType(value as keyof typeof datasets); setLimit(18); }}
-          onValuesChange={value => { setFilters(value); setLimit(18); }} />
+          propertyType={propertyType} onPropertyTypeChange={value => { setPropertyType(value as keyof typeof datasets); setCurrentPage(1); }}
+          onValuesChange={value => { setFilters(value); setCurrentPage(1); }} />
       </div>
       <main className="base-experiment-results">
         <section className="base-experiment-list" aria-label="Объекты недвижимости">
@@ -61,28 +56,14 @@ export function ApartmentListingsBaseExperimentScreen() {
                 price={rubles(Number(listing.price))} pricePerM2={`${Math.round(Number(listing.price) / listing.area).toLocaleString("ru-RU")} ₽/${listing.type === "LAND" ? "сот." : "м²"}`}
                 source={sources[listing.domain]} author={listing.clientName ?? "Частное лицо"}
                 publishedAt={new Date(listing.publishedAt).toLocaleDateString("ru-RU")}
-                sourceHref={listing.url ?? undefined} subway={false} notForClient={false}
-                onMouseEnter={() => setHovered(listing.id)} onMouseLeave={() => setHovered(null)}
-                onDetailsClick={() => setSelected(listing)} onCommentsClick={() => setSelected(listing)} />
+                sourceHref={listing.url ?? undefined} subway={false} notForClient={false} />
             ))}
           </div>
           {listings.length === 0 && <p className="rh-typography-b1">По этим условиям ничего не найдено. Попробуй изменить фильтры.</p>}
-          {limit < listings.length && <Button onClick={() => setLimit(value => value + 18)} startIcon={false} endIcon={false}>Показать ещё</Button>}
+          {totalPages > 1 && <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />}
         </section>
-        <aside className={`base-experiment-map${mapOpen ? " is-open" : ""}`} aria-label="Карта объектов">
-          <div className="base-experiment-map-image" style={{ transform: `scale(${zoom})` }} />
-          {visible.map((listing, index) => <div key={listing.id} className="base-experiment-marker" style={{ left: `${12 + ((index * 29) % 76)}%`, top: `${12 + ((index * 19) % 72)}%` }}>
-            <MapPriceTag price={Number(listing.price)} selected={hovered === listing.id || selected?.id === listing.id} onClick={() => setSelected(listing)} />
-          </div>)}
-          <div className="base-experiment-map-tools">
-            <IconButton aria-label="Увеличить карту" icon={<Plus />} appearance="contrast" onClick={() => setZoom(value => Math.min(2, value + .25))} disabled={zoom >= 2} />
-            <IconButton aria-label="Уменьшить карту" icon={<Minus />} appearance="contrast" onClick={() => setZoom(value => Math.max(1, value - .25))} disabled={zoom <= 1} />
-          </div>
-          <div className="base-experiment-map-close"><IconButton aria-label="Закрыть карту" icon={<X />} onClick={() => setMapOpen(false)} appearance="contrast" /></div>
-        </aside>
       </main>
-      <div className="base-experiment-map-toggle"><Button startIcon={<Map />} endIcon={false} onClick={() => setMapOpen(value => !value)}>На карте</Button></div>
-      {selected && <ObjectInfo key={selected.id} presentation="drawer" phone={selected.phone} source={sources[selected.domain]} sourceHref={selected.url ?? undefined} onClose={() => setSelected(null)} />}
+      <Footer className="mt-8" />
     </div>
   );
 }
