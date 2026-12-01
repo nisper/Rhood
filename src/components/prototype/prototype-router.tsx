@@ -4,6 +4,7 @@ import { Component, LayoutDashboard, LogIn } from "lucide-react";
 import { ComponentDocs } from "@/components/prototype/component-docs";
 import { LoginScreen } from "@/screens/login-screen";
 import { ApartmentListingsExperimentScreen } from "@/screens/apartment-listings-experiment-screen";
+import { ApartmentListingsBaseExperimentScreen } from "@/screens/apartment-listings-base-experiment-screen";
 import {
   ApartmentListingsScreen,
   ArchiveScreen,
@@ -12,7 +13,7 @@ import {
 } from "@/screens/apartment-listings-screen";
 
 type PrototypeView = {
-  category: "scene" | "state";
+  category: "scene" | "state" | "experiment";
   id: string;
   title: string;
   homeLabel: string;
@@ -38,12 +39,20 @@ const prototypeViews: PrototypeView[] = [
     View: ApartmentListingsScreen,
   },
   {
-    category: "scene",
+    category: "experiment",
     id: "apartment-listings-experiment",
-    title: "Набор базы — эксперимент",
-    homeLabel: "Набор базы — эксперимент",
+    title: "Набор базы с карточкой объекта",
+    homeLabel: "Набор базы с карточкой объекта",
     icon: LayoutDashboard,
     View: ApartmentListingsExperimentScreen,
+  },
+  {
+    category: "experiment",
+    id: "apartment-listings-base-experiment",
+    title: "Набор базы — карточки и карта",
+    homeLabel: "Набор базы — карточки и карта",
+    icon: LayoutDashboard,
+    View: ApartmentListingsBaseExperimentScreen,
   },
   {
     category: "scene",
@@ -93,6 +102,7 @@ function getActiveViewId() {
 function PrototypeHome() {
   const scenes = prototypeViews.filter((view) => view.category === "scene" && view.id !== "components");
   const states = prototypeViews.filter((view) => view.category === "state");
+  const experiments = prototypeViews.filter((view) => view.category === "experiment");
   const sections = [
     {
       title: "Витрина компонентов",
@@ -111,6 +121,13 @@ function PrototypeHome() {
     {
       title: "Состояния",
       items: states.map((view) => ({
+        href: `/Rhood/?view=${encodeURIComponent(view.id)}`,
+        label: view.homeLabel,
+      })),
+    },
+    {
+      title: "Эксперименты",
+      items: experiments.map((view) => ({
         href: `/Rhood/?view=${encodeURIComponent(view.id)}`,
         label: view.homeLabel,
       })),
