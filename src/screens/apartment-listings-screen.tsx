@@ -1862,6 +1862,8 @@ export function ApartmentListingsScreen({
             />
           ) : (
             <ObjectInfo
+              address={selectedListing.address}
+              indicatorTraits={getListingIndicator(selectedListing.id).traits}
               onClose={() => setSelectedListing(null)}
               phone={selectedListing.phone}
               presentation="drawer"

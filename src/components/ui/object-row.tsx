@@ -172,7 +172,6 @@ function ObjectRow({
         helpIcon={indicator?.icon === "flame"}
         helpTooltip={indicator?.icon === "flame" ? (
           <div className="grid gap-1">
-            <p className="pl-5 text-[var(--rh-theme-text-neutral-secondary-contrast)]">У этого объекта:</p>
             <ul className="grid gap-1">
               {indicator.traits.map((trait) => (
                 <li className="flex items-center gap-1" key={trait}>

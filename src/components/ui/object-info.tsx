@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   BookmarkPlus,
   ChevronUp,
+  Flame,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,8 @@ import { ToggleChip } from "@/components/ui/toggle-chip";
 import { cn } from "@/lib/utils";
 
 type ObjectInfoProps = React.ComponentProps<"article"> & {
+  address?: string;
+  indicatorTraits?: string[];
   onClose?: () => void;
   phone?: string | null;
   presentation?: "inline" | "drawer";
@@ -33,7 +36,7 @@ function formatPhone(phone: string) {
   return `+7 ${nationalNumber.slice(0, 3)} ${nationalNumber.slice(3, 6)} ${nationalNumber.slice(6, 8)} ${nationalNumber.slice(8)}`;
 }
 
-const galleryImage = "/Rhood/assets/object-gallery-1.png";
+const galleryImage = "/Rhood/assets/object-gallery-5.png";
 const objectDescription = `✨ Квартира-мечта с дизайнерским ремонтом в ЖК закрытого типа! ✨
 Продается роскошная квартира в Тюмени по адресу: ул. Невская, 109. Это идеальное сочетание стиля, комфорта и продуманной до мелочей эргономики.
 🏙 О КВАРТИРЕ: Общая концепция интерьера выполнена в современном стиле с использованием премиальных материалов. Площадь квартиры 80 кв.м. + 9 кв.м. балкон
@@ -57,7 +60,7 @@ const objectDescription = `✨ Квартира-мечта с дизайнерс
  * Составная информация об объекте. В presentation="drawer" самостоятельно открывается в боковой панели.
  * Figma: https://www.figma.com/design/a0woN7V2kVcvxLLABs6sSs/%25D0%2592%25D1%258B%25D0%25B4%25D0%25B0%25D1%2587%25D0%25B0?node-id=24335-23012
  */
-function ObjectInfo({ className, onClose, phone, presentation = "inline", source = "Домклик", sourceHref = "https://domclick.ru", ...props }: ObjectInfoProps) {
+function ObjectInfo({ address = "Тюмень, улица Василия Малкова, 21", className, indicatorTraits = [], onClose, phone, presentation = "inline", source = "Домклик", sourceHref = "https://domclick.ru", ...props }: ObjectInfoProps) {
   const [callStatus, setCallStatus] = React.useState("Не выбрано");
   const [drawerOpen, setDrawerOpen] = React.useState(true);
 
@@ -77,7 +80,9 @@ function ObjectInfo({ className, onClose, phone, presentation = "inline", source
         >
           <ObjectInfo
             {...props}
+            address={address}
             className={cn("min-h-full w-full rounded-none", className)}
+            indicatorTraits={indicatorTraits}
             onClose={() => setDrawerOpen(false)}
             phone={phone}
             source={source}
@@ -98,44 +103,40 @@ function ObjectInfo({ className, onClose, phone, presentation = "inline", source
     >
       <ObjectInfoHeader onClose={onClose} />
 
-      <div className="grid grid-cols-[minmax(0,564px)_320px] items-start">
-        <main className="grid min-w-0 gap-8 px-4 pb-6 pt-3">
-          <ObjectGallery />
-          <section aria-label="Расположение объекта" className="grid gap-2 py-3">
-            <a
-              aria-label="Открыть расположение объекта на карте"
-              className="block cursor-pointer overflow-hidden rounded-[var(--rh-sizing-island-border-radius)]"
-              href={`https://yandex.ru/maps/?text=${encodeURIComponent("Тюмень, улица Василия Малкова, 21")}`}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="Карта расположения объекта"
-                className="h-[120px] w-full object-cover"
-                src="/Rhood/assets/object-location-map.png"
-              />
-            </a>
-            <p className="rh-typography-b1">Тюмень, улица Василия Малкова, 21</p>
-          </section>
-          <ObjectBuyersV2 />
-          <section className="grid gap-4" aria-labelledby="object-description">
-            <h2 className="rh-typography-h4" id="object-description">Описание</h2>
-            <ExpandableContent collapsedHeight={100}>
-              <p className="rh-typography-b1 whitespace-pre-wrap text-[var(--rh-theme-text-neutral-primary)]">
-                {objectDescription}
-              </p>
-            </ExpandableContent>
-          </section>
-          <Comments />
-        </main>
+      <div className="overflow-hidden rounded-t-[28px] bg-[var(--rh-theme-fill-contrast-static)]">
+        {indicatorTraits.length > 0 && (
+          <div aria-label="Признаки объявления" className="flex flex-nowrap items-center gap-4 bg-[color:var(--parser-fill-neutral-dark-ultra)] px-4 pt-3 pb-[40px] rh-typography-b2 text-[color:var(--parser-text-primary-contrast)]" role="group">
+            <p className="flex items-center gap-1 whitespace-nowrap">
+              <Flame aria-hidden="true" className="size-4 shrink-0 text-[var(--rh-palette-orange-500)]" fill="currentColor" />
+              <span>{indicatorTraits.join(" ∙ ")}</span>
+            </p>
+          </div>
+        )}
 
-        <ObjectInfoSidebar
-          callStatus={callStatus}
-          onCallStatusChange={setCallStatus}
-          phone={phone}
-          source={source}
-          sourceHref={sourceHref}
-        />
+        <div className={cn("grid grid-cols-[minmax(0,564px)_320px] items-start rounded-[27px] bg-[var(--rh-theme-fill-contrast-static)] pt-4", indicatorTraits.length > 0 && "-mt-7")}>
+          <main className="grid min-w-0 gap-8 px-4 pb-6">
+            <ObjectGallery />
+            <ObjectBuyersV2 />
+            <section className="grid gap-4" aria-labelledby="object-description">
+              <h2 className="rh-typography-h4" id="object-description">Описание</h2>
+              <ExpandableContent collapsedHeight={100}>
+                <p className="rh-typography-b1 whitespace-pre-wrap text-[var(--rh-theme-text-neutral-primary)]">
+                  {objectDescription}
+                </p>
+              </ExpandableContent>
+            </section>
+            <Comments />
+          </main>
+
+          <ObjectInfoSidebar
+            address={address}
+            callStatus={callStatus}
+            onCallStatusChange={setCallStatus}
+            phone={phone}
+            source={source}
+            sourceHref={sourceHref}
+          />
+        </div>
       </div>
     </article>
   );
@@ -143,7 +144,7 @@ function ObjectInfo({ className, onClose, phone, presentation = "inline", source
 
 function ObjectInfoHeader({ onClose }: { onClose?: () => void }) {
   return (
-    <header className="flex items-center gap-2 px-4 pt-2">
+    <header className="flex items-center gap-2 bg-[var(--rh-theme-fill-contrast-static)] px-4 pt-2">
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <ButtonFavorite appearance="ghost" iconOnly={false} size="sm" />
         <Button appearance="ghost" endIcon={false} size="sm" startIcon={<img alt="" className="size-5 max-w-none shrink-0" src="/Rhood/assets/object-info-header-layers.svg" />}>
@@ -171,19 +172,37 @@ function ObjectGallery() {
   );
 }
 
-function ObjectInfoSidebar({ callStatus, onCallStatusChange, phone, source, sourceHref }: { callStatus: string; onCallStatusChange: (status: string) => void; phone?: string | null; source: string; sourceHref: string }) {
+function ObjectLocation({ address }: { address: string }) {
+  return (
+    <section aria-label="Расположение объекта" className="grid w-full min-w-0 gap-2">
+      <a
+        aria-label="Открыть расположение объекта на карте"
+        className="block cursor-pointer overflow-hidden rounded-[var(--rh-sizing-border-radius-lg)]"
+        href={`https://yandex.ru/maps/?text=${encodeURIComponent(address)}`}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <img
+          alt="Карта расположения объекта"
+          className="h-[100px] w-full scale-[1.2] object-cover"
+          src="/Rhood/assets/object-location-map.png"
+        />
+      </a>
+    </section>
+  );
+}
+
+function ObjectInfoSidebar({ address, callStatus, onCallStatusChange, phone, source, sourceHref }: { address: string; callStatus: string; onCallStatusChange: (status: string) => void; phone?: string | null; source: string; sourceHref: string }) {
   const statuses = ["Не выбрано", "Не отвечает", "Думает", "Отказ", "Другое АН"];
 
   return (
     <aside className="sticky top-0 grid min-w-0 gap-5 px-3 pb-5" aria-label="Сводка объекта">
-      <div className="flex flex-wrap gap-2 pt-3">
+      <div className="flex flex-wrap gap-2">
         <Chip appearance="muted" color="success" icon={false} remove={false} size="sm">Уникальный</Chip>
-        <Chip appearance="muted" color="warning" icon={false} remove={false} size="sm">Средняя ликвидность</Chip>
         <Chip appearance="muted" color="neutral" icon={false} remove={false} size="sm">Предчистовая отделка</Chip>
       </div>
 
       <section className="grid gap-2" aria-labelledby="object-summary">
-        <h2 className="rh-typography-b1" id="object-summary">41,9 м², 1к квартира, этаж 15/16, 2015&nbsp;год</h2>
         <div className="flex flex-wrap items-start gap-2">
           <div>
             <p className="text-[24px] font-semibold leading-8 tracking-[-0.24px] text-[var(--rh-theme-text-neutral-primary)]">5 700 000 ₽</p>
@@ -193,9 +212,12 @@ function ObjectInfoSidebar({ callStatus, onCallStatusChange, phone, source, sour
             <ChevronUp aria-hidden="true" className="size-5" strokeWidth={2} />
           </span>
         </div>
+        <h2 className="rh-typography-b1" id="object-summary">41,9 м², 1к квартира, этаж 15/16, 2015&nbsp;год</h2>
       </section>
 
-      <section className="grid gap-3" aria-label="Контакт продавца">
+      <section className="-mt-2 grid gap-3" aria-label="Контакт продавца">
+        <p className="rh-typography-b1 text-[var(--rh-theme-text-neutral-primary)]">{address}</p>
+        <ObjectLocation address={address} />
         <div className="grid gap-0.5">
           <p className="rh-typography-b1"><a className="cursor-pointer text-[var(--rh-theme-text-brand)] underline" href={sourceHref} rel="noreferrer" target="_blank">{source}</a>, Частное лицо</p>
           <p className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">Последний звонок 15 ч 20 мин назад</p>
@@ -214,12 +236,12 @@ function ObjectInfoSidebar({ callStatus, onCallStatusChange, phone, source, sour
         <p className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]" id="call-status">Статус последнего звонка</p>
         <div className="flex flex-wrap gap-2">
           {statuses.map((status) => (
-            <ToggleChip checked={callStatus === status} icon={false} key={status} onClick={() => onCallStatusChange(status)} size="lg">{status}</ToggleChip>
+            <ToggleChip checked={callStatus === status} icon={false} key={status} onClick={() => onCallStatusChange(status)} size="md">{status}</ToggleChip>
           ))}
         </div>
       </section>
 
-      <div className="grid gap-1 rounded-[var(--rh-sizing-border-radius-lg)] bg-[var(--rh-theme-surface-under-islands)] p-1">
+      <div className="grid gap-1 rounded-[var(--rh-sizing-border-radius-xlg)] bg-[var(--rh-theme-surface-under-islands)] p-1">
         <Button appearance="contrast" className="w-full" endIcon={false} startIcon={<BookmarkPlus aria-hidden="true" strokeWidth={2} />}>Сохранить в космос</Button>
         <p className="text-center rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">Мы сразу создадим заявку и объект</p>
       </div>
