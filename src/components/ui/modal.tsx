@@ -231,6 +231,7 @@ function Modal({
       aria-modal="true"
       className={cn(
         "grid max-h-full w-full grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[var(--rh-sizing-border-radius-modal)] bg-[var(--rh-theme-fill-contrast-static)] shadow-lg",
+        resolvedPresentation === "bottom-sheet" && "grid-rows-[auto_minmax(0,1fr)]",
         resolvedPresentation === "bottom-sheet" &&
           "transition-transform duration-200 ease-in-out",
         resolvedPresentation === "bottom-sheet" &&
@@ -255,6 +256,17 @@ function Modal({
       onTransitionEnd={handleTransitionEnd}
       {...props}
     >
+      {resolvedPresentation === "bottom-sheet" && (
+        <button
+          aria-label="Закрыть модальное окно"
+          className="flex h-[var(--rh-sizing-base-module-3)] w-full shrink-0 touch-none cursor-grab items-center justify-center active:cursor-grabbing"
+          onClick={requestClose}
+          onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+          type="button"
+        >
+          <span aria-hidden="true" className="h-[var(--rh-sizing-base-module-0-5)] w-[var(--rh-sizing-base-module-5)] rounded-[var(--rh-sizing-border-radius-sm)] bg-[var(--rh-theme-text-neutral-disabled)]" />
+        </button>
+      )}
       <div className="min-h-0 overflow-y-auto">
         <ModalHeader
           closeButton={showCloseButton}

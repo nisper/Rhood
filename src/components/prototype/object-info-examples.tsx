@@ -17,7 +17,7 @@ function ObjectInfoExamples() {
     <ShowcaseSection
       description="Готовая композиция информации об объекте: header действий, основной контент и правая колонка. Помещается в Drawer или в страницу объекта без изменения состава."
       usedComponents={usedComponents}
-      panels={[<div className="flex justify-center"><ObjectInfo /></div>]}
+      panels={[<div className="flex justify-center"><ObjectInfo indicatorTraits={["Цена ниже похожих объявлений", "Высокая ликвидность", "Новое объявление", "Есть подходящие покупатели"]} /></div>]}
       title="Состав"
     />
   );

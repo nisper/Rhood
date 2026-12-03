@@ -172,11 +172,10 @@ function ObjectRow({
         helpIcon={indicator?.icon === "flame"}
         helpTooltip={indicator?.icon === "flame" ? (
           <div className="grid gap-1">
-            <p className="pl-5 text-[var(--rh-theme-text-neutral-secondary-contrast)]">У этого объекта:</p>
             <ul className="grid gap-1">
               {indicator.traits.map((trait) => (
                 <li className="flex items-center gap-1" key={trait}>
-                  <Flame aria-hidden="true" className="size-4 shrink-0 text-[var(--rh-palette-orange-500)]" fill="currentColor" />
+                  <Flame aria-hidden="true" className="size-4 shrink-0 text-[#C09D7A]" fill="currentColor" />
                   <span>{trait}</span>
                 </li>
               ))}
@@ -191,7 +190,7 @@ function ObjectRow({
       >
         <div className="flex min-h-5 flex-col text-sm leading-5 tracking-[0.17px]">
           <div className="flex min-h-5 items-center gap-1">
-            {indicator?.icon === "flame" && <Flame aria-label="Огонь" className="size-5 shrink-0 text-[var(--rh-palette-orange-500)]" fill="currentColor" />}
+            {indicator?.icon === "flame" && <Flame aria-label="Огонь" className="size-5 shrink-0 text-[#C09D7A]" fill="currentColor" />}
             <Link
               href="#object-info"
               onClick={(event) => {
