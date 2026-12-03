@@ -105,9 +105,16 @@ function ObjectInfo({ address = "Тюмень, улица Василия Мал�
 
       <div className="overflow-hidden rounded-t-[28px] bg-[var(--rh-theme-fill-contrast-static)]">
         {indicatorTraits.length > 0 && (
-          <div aria-label="Признаки объявления" className="flex flex-nowrap items-center gap-4 bg-[color:var(--parser-fill-neutral-dark-ultra)] px-4 pt-3 pb-[40px] rh-typography-b2 text-[color:var(--parser-text-primary-contrast)]" role="group">
+          <div
+            aria-label="Признаки объявления"
+            className="flex flex-nowrap items-center gap-4 px-4 pt-3 pb-[40px] rh-typography-b2 text-[var(--rh-theme-text-neutral-primary)]"
+            role="group"
+            style={{
+              backgroundColor: "#EBD7C3",
+            }}
+          >
             <p className="flex items-center gap-1 whitespace-nowrap">
-              <Flame aria-hidden="true" className="size-4 shrink-0 text-[var(--rh-palette-orange-500)]" fill="currentColor" />
+              <Flame aria-hidden="true" className="size-5 shrink-0 text-[#C09D7A]" fill="currentColor" />
               <span>{indicatorTraits.join(" ∙ ")}</span>
             </p>
           </div>

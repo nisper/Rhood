@@ -53,6 +53,7 @@ import { MainHeaderExamples } from "./main-header-examples";
 import { FooterExamples } from "./footer-examples";
 import { ObjectFilterExamples } from "./object-filter-examples";
 import { ListingStatusExamples } from "./listing-status-examples";
+import { CornerBannerExamples } from "./corner-banner-examples";
 import { HelpIconExamples } from "./help-icon-examples";
 import { TooltipExamples } from "./tooltip-examples";
 import "./component-docs.css";
@@ -108,6 +109,7 @@ function getComponentNavigationGroup(
   if (group === "Foundations" || group === "Layout") return group;
   if (
     group === "Features" ||
+    group === "Баннеры" ||
     group === "Фильтр объектов" ||
     group === "Выдача объектов" ||
     group === "Объект в выдаче" ||
@@ -162,6 +164,28 @@ function Matrix({
 }
 
 const componentDocs: ComponentDoc[] = [
+  {
+    id: "corner-banner",
+    title: "CornerBanner",
+    description: "Информационный баннер, закреплённый в углу экрана.",
+    group: "Баннеры",
+    properties: [
+      {
+        name: "onDismiss",
+        values: "() => void",
+        defaultValue: "—",
+        description: "Вызывается после нажатия кнопки закрытия.",
+      },
+      {
+        name: "variant",
+        values: "archive · base",
+        defaultValue: "archive",
+        description: "Выбирает оформление баннера для архива или «Набора базы».",
+      },
+    ],
+    source: "src/components/ui/corner-banner.tsx",
+    render: () => <CornerBannerExamples />,
+  },
   {
     id: "colors",
     title: "Colors",
@@ -532,12 +556,13 @@ const componentDocs: ComponentDoc[] = [
     properties: [
       { name: "image", values: "string", defaultValue: "демо-изображение", description: "URL фотографии объекта." },
       { name: "imageAlt", values: "string", defaultValue: "Интерьер квартиры", description: "Альтернативный текст фотографии." },
+      { name: "indicatorTraits", values: "string[]", defaultValue: "[]", description: "Признаки объявления. Кнопка с огоньком видна только при непустом списке." },
       { name: "favorite", values: "boolean", defaultValue: "true", description: "Показывает кнопку избранного." },
       { name: "notForClient", values: "boolean", defaultValue: "true", description: "Показывает внутренние статусы, источник и дату." },
       { name: "pictures", values: "boolean", defaultValue: "true", description: "Показывает фотографию объекта." },
       { name: "subway", values: "boolean", defaultValue: "true", description: "Показывает станцию метро." },
       { name: "footer", values: "ReactNode", defaultValue: "действия карточки", description: "Заменяет нижний блок действий." },
-      { name: "onDetailsClick · onCommentsClick · onReportClick", values: "() => void", defaultValue: "—", description: "Обработчики нижних действий карточки." },
+      { name: "onDetailsClick · onCommentsClick", values: "() => void", defaultValue: "—", description: "Обработчики нижних действий карточки." },
       { name: "price · pricePerM2 · details · address", values: "string", defaultValue: "данные демо-объекта", description: "Цена и основные характеристики объекта." },
       { name: "source · author · publishedAt · sourceHref", values: "string", defaultValue: "данные демо-объекта", description: "Источник объявления, автор, дата и ссылка." },
       { name: "viewed", values: "boolean", defaultValue: "false", description: "Показывает метку «Уже смотрели» на фотографии объекта." },

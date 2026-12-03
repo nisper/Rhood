@@ -16,7 +16,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ArchiveIntroOverlay } from "@/components/prototype/archive-intro-overlay";
+import { CornerBanner } from "@/components/ui/corner-banner";
 import { ObjectFilter, type ObjectFilterValues } from "@/components/ui/object-filter";
 import { Chip } from "@/components/ui/chip";
 import { Footer } from "@/components/ui/footer";
@@ -30,6 +30,7 @@ import { MenuItemMultiselect } from "@/components/ui/menu-item-multiselect";
 import { MenuItemSingleSelect } from "@/components/ui/menu-item-single-select";
 import { useMenuOpen } from "@/hooks/use-menu-open";
 import { cn } from "@/lib/utils";
+import { getListingIndicator } from "@/lib/listing-indicator";
 import { Modal, ModalContainer } from "@/components/ui/modal";
 import { ExperimentObjectInfo } from "@/screens/apartment-listings-experiment-object-info";
 import { ObjectCard } from "@/components/ui/object-card";
@@ -1346,6 +1347,7 @@ function ListingsCardGrid({
           details={getSpecs(listing)}
           image={listingCardPhotos[(currentPage * LISTINGS_PER_PAGE + index) % listingCardPhotos.length]}
           imageAlt={`Объект недвижимости: ${listing.address}`}
+          indicatorTraits={getListingIndicator(listing.id).traits}
           key={listing.id}
           onDetailsClick={() => onOpenObjectInfo(listing)}
           price={`${formatNumber(getPrice(listing))} ₽`}
@@ -1628,6 +1630,7 @@ export function ApartmentListingsExperimentScreen({
                       details={getSpecs(listing)}
                       image={listingCardPhotos[(visibleMapMarkerIndex! + index) % listingCardPhotos.length]}
                       imageAlt={`Объект недвижимости: ${listing.address}`}
+                      indicatorTraits={getListingIndicator(listing.id).traits}
                       key={`map-panel-${listing.id}-${index}`}
                       onDetailsClick={() => openListing(listing)}
                       price={`${formatNumber(getPrice(listing))} ₽`}
@@ -1849,7 +1852,11 @@ export function ApartmentListingsExperimentScreen({
         )}
       </main>
       {!isMapView && <Footer className={cardsView || isMyListings || isArchive ? "mt-8" : undefined} />}
-      {isArchive && !isMapView && <ArchiveIntroOverlay />}
+      {isArchive && !isMapView && (
+        <div className="fixed inset-x-2 bottom-6 z-40 md:left-auto md:right-6">
+          <CornerBanner variant="archive" />
+        </div>
+      )}
     </div>
   );
 }

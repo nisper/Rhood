@@ -1,12 +1,11 @@
 import * as React from "react";
-import { Eye, EyeOff, Headset, Send, X } from "lucide-react";
+import { Eye, EyeOff, Send, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Textfield } from "@/components/ui/text-field";
 
-function SupportLauncher() {
-  const [isOpen, setIsOpen] = React.useState(false);
+function SupportLauncher({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [message, setMessage] = React.useState("");
   const [sent, setSent] = React.useState(false);
 
@@ -36,7 +35,7 @@ function SupportLauncher() {
               appearance="ghost"
               icon={<X aria-hidden="true" />}
               size="sm"
-              onClick={() => setIsOpen(false)}
+              onClick={onClose}
             />
           </div>
           {sent ? (
@@ -63,80 +62,45 @@ function SupportLauncher() {
           )}
         </section>
       )}
-      <IconButton
-        aria-label="Поддержка"
-        aria-expanded={isOpen}
-        appearance="contrast"
-        icon={<Headset aria-hidden="true" />}
-        iconSize="lg"
-        size="lg"
-        onClick={() => {
-          setIsOpen((open) => !open);
-          setSent(false);
-        }}
-      />
     </div>
   );
 }
 
 function LoginScreen() {
   const [showPassword, setShowPassword] = React.useState(false);
+  const [supportOpen, setSupportOpen] = React.useState(false);
   const [notice, setNotice] = React.useState("");
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice("Вход в прототипе не подключён.");
+    const data = new FormData(event.currentTarget);
+    setNotice(data.get("login") && data.get("password") ? "Вход в прототипе не подключён." : "Укажи логин и пароль.");
   }
 
   return (
-    <main className="relative isolate flex min-h-svh items-center justify-center overflow-hidden px-4 py-10 text-[var(--rh-theme-text-neutral-primary)] sm:px-6">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(26, 26, 26, 0.28), rgba(26, 26, 26, 0.28)), url('/Rhood/assets/archive-unsplash-exterior-1.jpg')",
-        }}
-      />
-      <section className="w-full max-w-[480px] rounded-[var(--rh-sizing-common-input-shape-border-radius)] bg-[var(--rh-theme-surface-bg)] px-6 py-8 shadow-[0_12px_48px_rgba(26,26,26,0.12)] sm:px-10 sm:py-10">
-        <div className="mb-8 flex justify-center">
-          <img alt="Rhood" className="h-7 w-auto" src="/Rhood/assets/rhood-logo.svg" />
-        </div>
-
-        <header className="mb-8 text-center">
-          <h1 className="rh-typography-h3 text-[var(--rh-theme-text-neutral-primary)]">Войти в RHOOD</h1>
-        </header>
-
-        <form className="grid gap-5" onSubmit={handleSubmit}>
-          <label className="sr-only" htmlFor="login-email">Электронная почта</label>
-          <Textfield appearance="neutral" autoComplete="username" id="login-email" name="email" placeholder="Электронная почта" required size="lg" type="email" />
-
-          <div className="grid gap-2">
-            <label className="sr-only" htmlFor="login-password">Пароль</label>
+    <main className="relative isolate min-h-svh overflow-hidden text-[var(--rh-theme-text-neutral-primary)]">
+      <img alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover object-center" src="/Rhood/assets/login-background.webp" />
+      <div className="relative mx-auto flex min-h-svh w-full max-w-[960px] flex-col items-center justify-center gap-8 px-4 py-10 md:flex-row md:justify-between md:gap-10 md:px-0">
+        <img alt="Rhood" className="h-[52px] w-auto brightness-0 invert" src="/Rhood/assets/login-rhood-logo.svg" />
+        <section className="w-full max-w-[380px] rounded-[var(--rh-sizing-common-input-shape-border-radius)] bg-[var(--rh-theme-surface-bg)] p-7">
+          <h1 className="rh-typography-h3 mb-6 text-center">Вход</h1>
+          <form className="grid gap-2" onSubmit={handleSubmit}>
+            <label className="sr-only" htmlFor="login-name">Логин</label>
+            <Textfield appearance="neutral" aria-required="true" autoComplete="username" id="login-name" name="login" placeholder="Логин" size="lg" />
             <div className="relative">
-              <Textfield appearance="neutral" autoComplete="current-password" className="pr-14" id="login-password" name="password" placeholder="Пароль" required size="lg" type={showPassword ? "text" : "password"} />
-              <IconButton
-                aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
-                appearance="ghost"
-                className="absolute right-1 top-1/2 -translate-y-1/2"
-                icon={showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-                iconSize="lg"
-                size="lg"
-                onClick={() => setShowPassword((shown) => !shown)}
-              />
+              <label className="sr-only" htmlFor="login-password">Пароль</label>
+              <Textfield appearance="neutral" aria-required="true" autoComplete="current-password" id="login-password" name="password" placeholder="Пароль" size="lg" type={showPassword ? "text" : "password"} />
+              <span className="absolute right-2 top-1/2 -translate-y-1/2">
+                <IconButton aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"} appearance="ghost" icon={showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />} onClick={() => setShowPassword((shown) => !shown)} size="xsm" />
+              </span>
             </div>
-          </div>
-
-          <Button appearance="primary" className="w-full" endIcon={false} size="lg" startIcon={false} type="submit">
-            Войти
-          </Button>
-          <Button appearance="ghost" className="w-full" endIcon={false} onClick={() => setNotice("Восстановление пароля пока не подключено.")} size="lg" startIcon={false} type="button">
-            Забыли пароль?
-          </Button>
-          {notice && <p className="rh-typography-b2 text-center text-[var(--rh-theme-text-neutral-secondary)]" role="status">{notice}</p>}
-        </form>
-      </section>
-      <SupportLauncher />
+            <Button appearance="primary" className="mt-2 w-full" endIcon={false} size="md" startIcon={false} style={{ "--rh-theme-fill-brand": "#80613f", "--rh-theme-fill-brand-hover": "#705334" } as React.CSSProperties} type="submit">Войти</Button>
+            <button className="mt-2 cursor-pointer text-center text-sm text-[#80613f] hover:underline" onClick={() => setSupportOpen(true)} type="button">Помощь со входом</button>
+            {notice && <p className="rh-typography-b2 mt-2 text-center text-[var(--rh-theme-text-neutral-secondary)]" role="status">{notice}</p>}
+          </form>
+        </section>
+      </div>
+      <SupportLauncher isOpen={supportOpen} onClose={() => setSupportOpen(false)} />
     </main>
   );
 }

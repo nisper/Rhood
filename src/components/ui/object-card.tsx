@@ -1,15 +1,18 @@
 import * as React from "react";
-import { CheckCircle2, Eye, MessageSquareText, TriangleAlert, UserRound } from "lucide-react";
+import { createPortal } from "react-dom";
+import { CheckCircle2, Eye, Flame, MessageSquareText, UserRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { ButtonFavorite as FavoriteButton } from "@/components/ui/button-favorite";
 import { PriceWithTrend } from "@/components/ui/price-with-trend";
+import { Modal, ModalContainer } from "@/components/ui/modal";
 import { cn } from "@/lib/utils";
 
 type ObjectCardProps = React.ComponentProps<"article"> & {
   image?: string;
   imageAlt?: string;
+  indicatorTraits?: string[];
   favorite?: boolean;
   notForClient?: boolean;
   pictures?: boolean;
@@ -17,7 +20,6 @@ type ObjectCardProps = React.ComponentProps<"article"> & {
   footer?: React.ReactNode;
   onDetailsClick?: () => void;
   onCommentsClick?: () => void;
-  onReportClick?: () => void;
   price?: string;
   pricePerM2?: string;
   details?: string;
@@ -45,6 +47,7 @@ function ObjectCard({
   className,
   image = showcaseImage,
   imageAlt = "Интерьер квартиры",
+  indicatorTraits = [],
   favorite = true,
   notForClient = true,
   pictures = true,
@@ -52,7 +55,6 @@ function ObjectCard({
   footer,
   onDetailsClick,
   onCommentsClick,
-  onReportClick,
   price = "140 000 000 ₽",
   pricePerM2 = "88 000 ₽/м²",
   details = "2 ком, 44 м², этаж 5/16",
@@ -65,6 +67,7 @@ function ObjectCard({
   ...props
 }: ObjectCardProps) {
   const [isFavorite, setIsFavorite] = React.useState(false);
+  const [traitsOpen, setTraitsOpen] = React.useState(false);
   return (
     <article
       className={cn(
@@ -127,10 +130,32 @@ function ObjectCard({
       )}
 
       {(footer ?? <div className="flex items-end gap-1 pt-3">
+        {indicatorTraits.length > 0 && <IconButton aria-label="Признаки объявления" aria-haspopup="dialog" aria-expanded={traitsOpen} appearance="secondary" className="bg-[#EBD7C3] text-[#C09D7A] hover:bg-[#EBD7C3]" icon={<Flame aria-hidden="true" fill="currentColor" />} onClick={() => setTraitsOpen(true)} size="sm" />}
         <Button appearance="default" className="min-w-0 flex-1" onClick={onDetailsClick} size="sm" startIcon={false} endIcon={false}>Подробнее</Button>
         <IconButton aria-label="Комментарии к объекту" appearance="secondary" icon={<MessageSquareText aria-hidden="true" />} onClick={onCommentsClick} size="sm" />
-        <IconButton aria-label="Пожаловаться на объект" appearance="secondary" icon={<TriangleAlert aria-hidden="true" />} onClick={onReportClick} size="sm" />
       </div>)}
+      {traitsOpen && indicatorTraits.length > 0 && createPortal(
+        <ModalContainer>
+          <Modal
+            bodyClassName="pb-[var(--rh-sizing-base-module-2)]"
+            className="overlay-enter [&_header_h2]:text-[length:var(--rh-sizing-typography-font-size-md)]! [&_header_h2]:text-left"
+            closeButton={false}
+            onOpenChange={setTraitsOpen}
+            open={traitsOpen}
+            title="Ориентиры для решения"
+          >
+            <ul className="grid gap-[var(--rh-sizing-base-module-2)] pb-[var(--rh-sizing-base-module-1)] rh-typography-b1">
+              {indicatorTraits.map((trait) => (
+                <li className="flex items-start gap-[var(--rh-sizing-base-module-1)]" key={trait}>
+                  <Flame aria-hidden="true" className="size-6 shrink-0 text-[#C09D7A]" fill="currentColor" />
+                  <span>{trait}</span>
+                </li>
+              ))}
+            </ul>
+          </Modal>
+        </ModalContainer>,
+        document.body,
+      )}
     </article>
   );
 }

@@ -14,7 +14,7 @@ import {
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
-import { ArchiveIntroOverlay } from "@/components/prototype/archive-intro-overlay";
+import { CornerBanner } from "@/components/ui/corner-banner";
 import { ObjectFilter, type ObjectFilterValues } from "@/components/ui/object-filter";
 import { Chip } from "@/components/ui/chip";
 import { Footer } from "@/components/ui/footer";
@@ -27,6 +27,7 @@ import { MenuItemMultiselect } from "@/components/ui/menu-item-multiselect";
 import { MenuItemSingleSelect } from "@/components/ui/menu-item-single-select";
 import { useMenuOpen } from "@/hooks/use-menu-open";
 import { cn } from "@/lib/utils";
+import { getListingIndicator } from "@/lib/listing-indicator";
 import { Modal, ModalContainer } from "@/components/ui/modal";
 import { ObjectInfo } from "@/components/ui/object-info";
 import { ObjectCard } from "@/components/ui/object-card";
@@ -47,6 +48,18 @@ import landListings from "@/data/mock/real-estate-land-listings.json";
 import { myObjectStatuses } from "@/data/my-object-statuses";
 
 const LISTINGS_PER_PAGE = 20;
+const mobileViewportQuery = "(max-width: 767px)";
+
+function subscribeToMobileViewport(onChange: () => void) {
+  const media = window.matchMedia(mobileViewportQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function isMobileViewport() {
+  return window.matchMedia(mobileViewportQuery).matches;
+}
+
 const VIEWED_LISTINGS_STORAGE_KEY = "rhood-viewed-listings";
 const MY_LISTING_STATUS_COLUMN_WIDTH = 152;
 const MY_LISTING_DUPLICATES_COLUMN_WIDTH = 142;
@@ -325,19 +338,6 @@ function formatNumber(value: number) {
   return new Intl.NumberFormat("ru-RU").format(value);
 }
 
-function getListingIndicator(id: string): { icon: "flame" | "—"; traits: string[] } {
-  const hash = [...id].reduce((value, character) => (value * 31 + character.charCodeAt(0)) >>> 0, 0);
-  if (hash % 2 !== 0) return { icon: "—", traits: [] };
-
-  const traitSets = [
-    ["Цена ниже похожих объявлений", "Новое объявление"],
-    ["Цена ниже похожих объявлений", "Есть подходящие покупатели"],
-    ["Высокая ликвидность", "Новое объявление"],
-    ["Высокая ликвидность", "Есть подходящие покупатели"],
-  ];
-
-  return { icon: "flame", traits: traitSets[(hash >>> 1) % traitSets.length] };
-}
 
 function getMaximumFractionDigits(values: readonly (number | null | undefined)[]): number {
   return values.reduce<number>((maximum, value) => {
@@ -432,6 +432,7 @@ function TableToolbar({
   cardsView = false,
   showLeaderboard = true,
   showMap = true,
+  showColumns = true,
   sort,
 }: {
   archive?: boolean;
@@ -445,6 +446,7 @@ function TableToolbar({
   cardsView?: boolean;
   showLeaderboard?: boolean;
   showMap?: boolean;
+  showColumns?: boolean;
   sort: SortState;
 }) {
   const columnsMenuRef = React.useRef<HTMLDivElement>(null);
@@ -553,7 +555,7 @@ function TableToolbar({
       >
         Таблица лидеров
       </Button>}
-      {!cardsView && <div className="relative ml-auto" ref={columnsMenuRef}>
+      {!cardsView && showColumns && <div className="relative ml-auto" ref={columnsMenuRef}>
         <Button
           appearance={myListings ? "ghost" : toolbarButtonAppearance}
           aria-expanded={columnsOpen}
@@ -1395,6 +1397,7 @@ function ListingsCardGrid({
           details={getSpecs(listing)}
           image={listingCardPhotos[(currentPage * LISTINGS_PER_PAGE + index) % listingCardPhotos.length]}
           imageAlt={`Объект недвижимости: ${listing.address}`}
+          indicatorTraits={getListingIndicator(listing.id).traits}
           key={listing.id}
           onDetailsClick={() => onOpenObjectInfo(listing)}
           price={`${formatNumber(getPrice(listing))} ₽`}
@@ -1417,6 +1420,8 @@ export function ApartmentListingsScreen({
 }) {
   const isMyListings = view === "my";
   const isArchive = view === "archive";
+  const isMobile = React.useSyncExternalStore(subscribeToMobileViewport, isMobileViewport, () => false);
+  const showMobileCards = view === "base" && isMobile;
   const [myPropertyType, setMyPropertyType] = React.useState<ArchivePropertyType>("Квартиры");
   const [myCrmStatus, setMyCrmStatus] = React.useState("Все статусы");
   const [basePropertyType, setBasePropertyType] = React.useState<ArchivePropertyType>("Квартиры");
@@ -1642,6 +1647,7 @@ export function ApartmentListingsScreen({
                 cardsView={cardsView}
                 showLeaderboard={!isMyListings && !isArchive}
                 showMap={!isMyListings}
+                showColumns={!showMobileCards}
                 sort={sort}
               />
             </section>}
@@ -1674,6 +1680,7 @@ export function ApartmentListingsScreen({
                       details={getSpecs(listing)}
                       image={listingCardPhotos[(visibleMapMarkerIndex! + index) % listingCardPhotos.length]}
                       imageAlt={`Объект недвижимости: ${listing.address}`}
+                      indicatorTraits={getListingIndicator(listing.id).traits}
                       key={`map-panel-${listing.id}-${index}`}
                       onDetailsClick={() => openListing(listing)}
                       price={`${formatNumber(getPrice(listing))} ₽`}
@@ -1764,7 +1771,7 @@ export function ApartmentListingsScreen({
             aria-label={`Список: ${isArchive ? archivePropertyType.toLowerCase() : isMyListings ? "объекты" : basePropertyType.toLowerCase()}`}
             className="mt-3 min-w-0"
           >
-            {cardsView ? (
+            {cardsView || showMobileCards ? (
               <ListingsCardGrid
                 currentPage={currentPage}
                 listings={screenListings}
@@ -1874,7 +1881,11 @@ export function ApartmentListingsScreen({
         )}
       </main>
       {!isMapView && <Footer className="mt-8" />}
-      {isArchive && !isMapView && <ArchiveIntroOverlay />}
+      {!isMyListings && !isMapView && (
+        <div className="fixed inset-x-2 bottom-6 z-40 md:left-auto md:right-6">
+          <CornerBanner variant={isArchive ? "archive" : "base"} />
+        </div>
+      )}
     </div>
   );
 }
