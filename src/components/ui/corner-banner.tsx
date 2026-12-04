@@ -26,7 +26,7 @@ function CornerBanner({ onDismiss, variant = "archive" }: CornerBannerProps) {
     )}
     <aside
       aria-label={variant === "archive" ? "Об архиве объявлений" : "О работе с объектами"}
-      className={`archive-overlay-enter relative box-border flex h-[380px] w-full max-w-[calc(100vw-16px)] md:w-[330px] md:max-w-[calc(100vw-32px)] flex-col items-center justify-end gap-[var(--rh-sizing-base-module-2)] rounded-[var(--rh-sizing-border-radius-xlg)] px-[var(--rh-sizing-base-module-2-5)] pb-[var(--rh-sizing-base-module-2-5)] pt-[var(--rh-sizing-base-module-2-5)] text-center ${variant === "archive" ? "text-[var(--rh-theme-text-neutral-primary-contrast)] overflow-hidden" : "text-[var(--rh-theme-text-neutral-primary)] overflow-visible"}`}
+      className={`archive-overlay-enter relative ml-auto box-border flex h-[380px] w-full max-w-[min(430px,calc(100vw-16px))] md:w-[330px] md:max-w-[calc(100vw-32px)] flex-col items-center justify-end gap-[var(--rh-sizing-base-module-2)] rounded-[var(--rh-sizing-border-radius-xlg)] px-[var(--rh-sizing-base-module-2-5)] pb-[var(--rh-sizing-base-module-2-5)] pt-[var(--rh-sizing-base-module-2-5)] text-center ${variant === "archive" ? "text-[var(--rh-theme-text-neutral-primary-contrast)] overflow-hidden" : "text-[var(--rh-theme-text-neutral-primary)] overflow-visible"}`}
       style={variant === "archive" ? {
         backgroundColor: "var(--rh-theme-surface-neutral-ultra-dark)",
         backgroundImage:
