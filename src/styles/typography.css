@@ -60,6 +60,14 @@
   line-height: 28px;
 }
 
+.rh-typography-h5 {
+  font-family: var(--rh-typography-font-family-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 24px;
+}
+
 .rh-typography-h4-sans {
   font-family: var(--rh-typography-font-family-sans);
   font-size: 20px;
@@ -69,7 +77,8 @@
 }
 
 .rh-typography-b1,
-.rh-typography-b1-med {
+.rh-typography-b1m,
+.rh-typography-button {
   font-family: var(--rh-typography-font-family-sans);
   font-size: 16px;
   letter-spacing: 0.15px;
@@ -77,10 +86,13 @@
 }
 
 .rh-typography-b1 { font-weight: 400; }
-.rh-typography-b1-med { font-weight: 480; }
+.rh-typography-b1m { font-weight: 500; }
+.rh-typography-button,
+.rh-typography-button-sm { font-weight: 480; }
 
 .rh-typography-b2,
-.rh-typography-b2-med {
+.rh-typography-b2m,
+.rh-typography-button-sm {
   font-family: var(--rh-typography-font-family-sans);
   font-size: 14px;
   letter-spacing: 0.17px;
@@ -88,10 +100,10 @@
 }
 
 .rh-typography-b2 { font-weight: 400; }
-.rh-typography-b2-med { font-weight: 480; }
+.rh-typography-b2m { font-weight: 500; }
 
 .rh-typography-b1-mono,
-.rh-typography-b1-mono-med {
+.rh-typography-b1m-mono {
   font-family: var(--rh-typography-font-family-sans);
   font-variant-numeric: tabular-nums;
   font-size: 16px;
@@ -100,10 +112,10 @@
 }
 
 .rh-typography-b1-mono { font-weight: 400; }
-.rh-typography-b1-mono-med { font-weight: 480; }
+.rh-typography-b1m-mono { font-weight: 480; }
 
 .rh-typography-b2-mono,
-.rh-typography-b2-mono-med {
+.rh-typography-b2m-mono {
   font-family: var(--rh-typography-font-family-sans);
   font-variant-numeric: tabular-nums;
   font-size: 14px;
@@ -112,4 +124,4 @@
 }
 
 .rh-typography-b2-mono { font-weight: 400; }
-.rh-typography-b2-mono-med { font-weight: 480; }
+.rh-typography-b2m-mono { font-weight: 480; }

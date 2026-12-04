@@ -1,5 +1,6 @@
 import { ShowcaseSection } from "@/components/ui/showcase-section";
 import { ModalHeader } from "@/components/ui/modal-header";
+import { Info } from "lucide-react";
 
 export function ModalHeaderExamples() {
   return (
@@ -11,6 +12,18 @@ export function ModalHeaderExamples() {
               <ModalHeader title="Заголовок modal" />
             </div>]}
         title="Состав"
+      />
+      <ShowcaseSection
+        description="Мобильный хедер: заголовок h5, отступ сверху 8 px, снизу 12 px, кнопка закрытия скрыта. Хендл для свайпа добавляет компонент Modal."
+        panels={[<div className="flex w-full justify-center"><div className="w-full max-w-[390px]"><ModalHeader isMobile title="Ориентиры для решения" /></div></div>]}
+        props={["isMobile: true"]}
+        title="Мобильная версия"
+      />
+      <ShowcaseSection
+        description="Опциональная иконка слева от заголовка. Её размер совпадает с высотой строки: 28 px на десктопе и 24 px в мобильном хедере."
+        panels={[<ModalHeader icon={<Info />} title="Заголовок с иконкой" />, <ModalHeader icon={<Info />} isMobile title="Мобильный заголовок с иконкой" />]}
+        props={["icon: ReactNode", "isMobile: false · true"]}
+        title="Иконка"
       />
     </section>
   );

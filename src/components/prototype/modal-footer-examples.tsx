@@ -9,7 +9,7 @@ export function ModalFooterExamples() {
       panels={[
         <div className="grid min-h-[180px] w-full grid-rows-[1fr_auto] overflow-hidden rounded-xl">
           <div className="grid content-center gap-2 px-6 py-4">
-            <p className="rh-typography-b1-med">Параметры формы</p>
+            <p className="rh-typography-b1m">Параметры формы</p>
             <p className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">
               Нижняя панель отделяет действия от содержимого.
             </p>

@@ -187,7 +187,7 @@ function ExperimentObjectInfoSidebar({ callStatus, data, onCallStatusChange }: {
         </div>
       </section>
       <section className="-mt-2 grid gap-2" aria-labelledby="object-summary">
-        <h2 className="rh-typography-b1-med" id="object-summary">{data ? `${data.specs}${data.constructionYear ? `, ${data.constructionYear} год` : ""}` : "41,9 м², 1к квартира, этаж 15/16, 2015 год"}</h2>
+        <h2 className="rh-typography-b1m" id="object-summary">{data ? `${data.specs}${data.constructionYear ? `, ${data.constructionYear} год` : ""}` : "41,9 м², 1к квартира, этаж 15/16, 2015 год"}</h2>
       </section>
       <section aria-label="Расположение объекта" className="grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3">
         <a

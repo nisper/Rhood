@@ -30,8 +30,8 @@ const sizeClasses: Record<ButtonFavoriteSize, string> = {
 }
 
 const typographyClasses: Record<ButtonFavoriteSize, string> = {
-  md: "rh-typography-b1-med",
-  sm: "rh-typography-b2-med",
+  md: "rh-typography-button",
+  sm: "rh-typography-button-sm",
   xsm: "font-[family-name:var(--rh-typography-font-family-sans)] font-[480]",
 }
 

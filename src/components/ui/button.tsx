@@ -73,9 +73,9 @@ const horizontalPaddingClasses: Record<ButtonSize, { default: string; ghost: str
 }
 
 const typographyClasses: Record<ButtonSize, string> = {
-  lg: "rh-typography-b1-med",
-  md: "rh-typography-b1-med",
-  sm: "rh-typography-b2-med",
+  lg: "rh-typography-button",
+  md: "rh-typography-button",
+  sm: "rh-typography-button-sm",
   xsm: "font-[family-name:var(--rh-typography-font-family-sans)] font-[480]",
 }
 

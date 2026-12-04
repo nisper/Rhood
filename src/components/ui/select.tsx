@@ -166,7 +166,7 @@ function Select({
   const hasIcon = icon || startIcon
   const resolvedValue = resolveValue(value, "Value")
   const valueTextClass = appearance === "ghost" && size === "sm"
-    ? "rh-typography-b2-med"
+    ? "rh-typography-b2m"
     : sizeTokens[size].valueText
   const valueTone = error
     ? "text-[color:var(--rh-theme-text-error)]"

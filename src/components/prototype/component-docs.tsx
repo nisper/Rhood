@@ -1625,6 +1625,12 @@ const componentDocs: ComponentDoc[] = [
         description: "Заголовок диалога.",
       },
       {
+        name: "icon",
+        values: "ReactNode",
+        defaultValue: "—",
+        description: "Опциональная иконка слева от заголовка. Размер соответствует высоте строки заголовка.",
+      },
+      {
         name: "description",
         values: "ReactNode",
         defaultValue: "—",
@@ -1707,16 +1713,28 @@ const componentDocs: ComponentDoc[] = [
     group: "Feedback",
     properties: [
       {
-        name: "title",
-        values: "ReactNode",
-        defaultValue: "—",
-        description: "Заголовок панели.",
-      },
-      {
         name: "closeButton",
         values: "boolean",
         defaultValue: "true",
-        description: "Показывает кнопку закрытия.",
+        description: "Показывает кнопку закрытия на десктопе. В мобильном хедере она скрыта.",
+      },
+      {
+        name: "description",
+        values: "ReactNode",
+        defaultValue: "—",
+        description: "Поясняющий текст под заголовком.",
+      },
+      {
+        name: "icon",
+        values: "ReactNode",
+        defaultValue: "—",
+        description: "Опциональная иконка слева от заголовка. Размер соответствует высоте строки заголовка.",
+      },
+      {
+        name: "isMobile",
+        values: "boolean",
+        defaultValue: "false",
+        description: "Мобильный хедер: заголовок h5, отступы сверху 8 px и снизу 12 px, без крестика.",
       },
       {
         name: "onClose",
@@ -1725,10 +1743,10 @@ const componentDocs: ComponentDoc[] = [
         description: "Вызывается по нажатию на кнопку закрытия.",
       },
       {
-        name: "description",
+        name: "title",
         values: "ReactNode",
         defaultValue: "—",
-        description: "Поясняющий текст под заголовком.",
+        description: "Заголовок панели.",
       },
     ],
     source: "src/components/ui/modal-header.tsx",

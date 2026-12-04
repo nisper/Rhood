@@ -12,62 +12,67 @@ type TextStyle = {
 const styles: TextStyle[] = [
   {
     className: "rh-typography-h1",
-    name: "headline/headline1",
+    name: "h1",
     props: "Unbounded Bold · 40 / 48 · 0",
   },
   {
     className: "rh-typography-h2",
-    name: "headline/headline2",
+    name: "h2",
     props: "Unbounded Bold · 32 / 40 · 0",
   },
   {
     className: "rh-typography-h3",
-    name: "headline/headline3",
+    name: "h3",
     props: "Unbounded Bold · 24 / 32 · 0",
   },
   {
     className: "rh-typography-h4",
-    name: "headline/headline4",
+    name: "h4",
     props: "Unbounded Bold · 20 / 28 · 0",
   },
   {
+    className: "rh-typography-h5",
+    name: "h5",
+    props: "Unbounded Medium · 16 / 24 · 0",
+  },
+  {
     className: "rh-typography-b1",
-    name: "body/body1",
+    name: "b1",
     props: "Inter Regular · 16 / 24 · 0.15",
   },
   {
-    className: "rh-typography-b1-med",
-    name: "body/body1 medium",
-    props: "Inter SemiBold · 16 / 24 · 0.15",
+    className: "rh-typography-b1m",
+    name: "b1m",
+    props: "Inter Medium · 16 / 24 · 0.15",
   },
   {
     className: "rh-typography-b2",
-    name: "body/body2",
+    name: "b2",
     props: "Inter Regular · 14 / 20 · 0.17",
   },
   {
-    className: "rh-typography-b2-med",
-    name: "body/body2 medium",
-    props: "Inter SemiBold · 14 / 20 · 0.17",
+    className: "rh-typography-b2m",
+    name: "b2m",
+    props: "Inter Medium · 14 / 20 · 0.17",
   },
   {
     className: "rh-typography-b1-mono",
-    name: "body/body1 mono",
+    name: "b1 mono",
     props: "Inter Regular · tabular nums · 16 / 24 · 0.15",
   },
   {
-    className: "rh-typography-b1-mono-med",
-    name: "body/body1 mono medium",
+    className: "rh-typography-b1m-mono",
+    name: "b1m mono",
     props: "Inter SemiBold · tabular nums · 16 / 24 · 0.15",
   },
   {
     className: "rh-typography-b2-mono",
-    name: "body/body2 mono",
+    name: "b2 mono",
     props: "Inter Regular · tabular nums · 14 / 20 · 0.17",
   },
   {
-    className: "rh-typography-b2-mono-med",
-    name: "body/body2 mono medium",
+    className: "rh-typography-b2m-mono",
+    name: "b2m mono",
     props: "Inter SemiBold · tabular nums · 14 / 20 · 0.17",
   },
 ];
@@ -101,8 +106,8 @@ function TypeSample({
   sample?: string;
   style: TextStyle;
 }) {
-  const name = style.name.split("/").pop() ?? style.name;
-  const fontSize = style.props.split(" · ")[1]?.split(" / ")[0];
+  const name = style.name;
+  const fontSize = style.props.match(/\b(\d+) \/ \d+/)?.[1];
   const label = compactLabel && fontSize ? `${name} · ${fontSize}px` : style.name;
 
   if (compactLabel) {
@@ -167,9 +172,9 @@ function ListSample({ ordered }: { ordered: boolean }) {
 }
 
 export function TypographyExamples() {
-  const headlines = styles.filter((style) => style.name.startsWith("headline/"));
+  const headlines = styles.filter((style) => style.className.startsWith("rh-typography-h"));
   const bodyStyles = styles.filter(
-    (style) => style.name.startsWith("body/") && !style.name.includes(" mono"),
+    (style) => style.className.startsWith("rh-typography-b") && !style.name.includes(" mono"),
   );
   const monoStyles = styles.filter((style) => style.name.includes(" mono"));
 

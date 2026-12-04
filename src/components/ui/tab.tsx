@@ -98,7 +98,7 @@ function Tab({
       >
         <p
           className={cn(
-            size === "b2" && (selected ? "rh-typography-b2-med" : "rh-typography-b2"),
+            size === "b2" && (selected ? "rh-typography-b2m" : "rh-typography-b2"),
             size === "h2" && "rh-typography-h2 font-[500]",
             size === "h4" && "rh-typography-h4",
             "relative shrink-0",

@@ -12,7 +12,7 @@ export function AvatarExamples() {
         panels={sizes.map((size) => (
           <div className="flex min-h-[136px] items-center justify-center overflow-hidden rounded-xl bg-white px-6 py-4" key={size}>
             <div className="grid w-full justify-items-center gap-3">
-              <span className="rh-typography-b2-med text-[var(--rh-theme-text-neutral-secondary)]">{size}</span>
+              <span className="rh-typography-b2m text-[var(--rh-theme-text-neutral-secondary)]">{size}</span>
               <Avatar size={size} type="text">ЕВ</Avatar>
             </div>
           </div>

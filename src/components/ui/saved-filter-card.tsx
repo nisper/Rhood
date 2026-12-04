@@ -75,7 +75,7 @@ function SavedFilterCard({
       ) : (
         <>
           <div className="relative z-10 pointer-events-none grid min-w-0 gap-1">
-            <p className="rh-typography-b1-med break-words text-[var(--rh-theme-text-neutral-primary)]">{name}</p>
+            <p className="rh-typography-b1m break-words text-[var(--rh-theme-text-neutral-primary)]">{name}</p>
             <p className="rh-typography-b1 break-words text-[var(--rh-theme-text-neutral-secondary)]">{details}</p>
           </div>
           <div className="relative z-10 pointer-events-none flex min-w-0 items-center gap-4">

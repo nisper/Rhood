@@ -29,7 +29,7 @@ function PriceHistory({ className, history, ...props }: PriceHistoryProps) {
   return (
     <Tooltip className={cn("w-[210px] max-w-none p-3", className)} {...props}>
       <div className="grid w-full gap-2">
-        <p className="rh-typography-b2-med">История цены</p>
+        <p className="rh-typography-b2m">История цены</p>
         <div className="grid gap-1.5">
           {history.map((entry, index) => (
             <div className="grid grid-cols-[1fr_auto] items-baseline gap-2" key={`${entry.createdAt}-${index}`}>

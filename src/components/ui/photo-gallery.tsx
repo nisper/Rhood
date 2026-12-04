@@ -229,7 +229,7 @@ function PhotoGallery({
             {(sidebar.title || sidebar.headline || sidebar.supportingText) && (
               <div className="grid gap-3">
                 {sidebar.title && (
-                  <h2 className="rh-typography-b1-med max-w-[calc(100%-32px)] text-[var(--rh-theme-text-neutral-primary)]">
+                  <h2 className="rh-typography-b1m max-w-[calc(100%-32px)] text-[var(--rh-theme-text-neutral-primary)]">
                     {sidebar.title}
                   </h2>
                 )}
@@ -254,7 +254,7 @@ function PhotoGallery({
 
             {sidebar.description && (
               <div className="grid gap-2">
-                <h3 className="rh-typography-b1-med text-[var(--rh-theme-text-neutral-primary)]">
+                <h3 className="rh-typography-b1m text-[var(--rh-theme-text-neutral-primary)]">
                   Описание
                 </h3>
                 <p className="rh-typography-b2 whitespace-pre-line text-[var(--rh-theme-text-neutral-primary)]">
