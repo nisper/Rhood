@@ -16,7 +16,7 @@ type FormLabelProps = React.ComponentProps<"div"> & {
 
 const textClasses: Record<FormLabelFontWeight, string> = {
   regular: "rh-typography-b1",
-  medium: "rh-typography-b1-med",
+  medium: "rh-typography-b1m",
 }
 
 const colorClasses: Record<FormLabelColor, string> = {

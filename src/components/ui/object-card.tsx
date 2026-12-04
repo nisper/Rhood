@@ -138,18 +138,15 @@ function ObjectCard({
         <ModalContainer>
           <Modal
             bodyClassName="pb-[var(--rh-sizing-base-module-2)]"
-            className="overlay-enter [&_header_h2]:text-[length:var(--rh-sizing-typography-font-size-md)]! [&_header_h2]:text-left"
-            closeButton={false}
+            className="overlay-enter"
             onOpenChange={setTraitsOpen}
             open={traitsOpen}
+            icon={<Flame className="text-[#C09D7A]" fill="currentColor" />}
             title="Ориентиры для решения"
           >
-            <ul className="grid gap-[var(--rh-sizing-base-module-2)] pb-[var(--rh-sizing-base-module-1)] rh-typography-b1">
+            <ul className="grid list-disc gap-[var(--rh-sizing-base-module-0-5)] pl-[var(--rh-sizing-base-module-4)] pb-[var(--rh-sizing-base-module-1)] rh-typography-b1">
               {indicatorTraits.map((trait) => (
-                <li className="flex items-start gap-[var(--rh-sizing-base-module-1)]" key={trait}>
-                  <Flame aria-hidden="true" className="size-6 shrink-0 text-[#C09D7A]" fill="currentColor" />
-                  <span>{trait}</span>
-                </li>
+                <li key={trait}>{trait}</li>
               ))}
             </ul>
           </Modal>

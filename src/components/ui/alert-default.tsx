@@ -223,7 +223,7 @@ function AlertDefault({
           <div className={textBlockClasses}>
             {title && (
               <p
-                className="rh-typography-b1-med"
+                className="rh-typography-b1m"
                 style={{ fontVariationSettings: "'wdth' 100" }}
               >
                 Title

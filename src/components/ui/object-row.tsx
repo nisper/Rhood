@@ -11,6 +11,7 @@ import { Menu } from "@/components/ui/menu";
 import { MenuItemSingleSelect } from "@/components/ui/menu-item-single-select";
 import { ObjectPriceCell, type ObjectPriceColor } from "@/components/ui/object-price-cell";
 import type { PriceHistoryEntry } from "@/components/ui/price-history";
+import { ObjectIndicatorContent } from "@/components/ui/object-indicator-content";
 import { TableCell } from "@/components/ui/table-cell";
 import { TableRow } from "@/components/ui/table-row";
 
@@ -171,16 +172,7 @@ function ObjectRow({
         column="address"
         helpIcon={indicator?.icon === "flame"}
         helpTooltip={indicator?.icon === "flame" ? (
-          <div className="grid gap-1">
-            <ul className="grid gap-1">
-              {indicator.traits.map((trait) => (
-                <li className="flex items-center gap-1" key={trait}>
-                  <Flame aria-hidden="true" className="size-4 shrink-0 text-[#C09D7A]" fill="currentColor" />
-                  <span>{trait}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ObjectIndicatorContent traits={indicator.traits} />
         ) : undefined}
         custom
         role="body"

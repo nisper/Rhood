@@ -78,7 +78,7 @@ function ObjectBuyers({ className, defaultExpanded = false, isLoading = false, .
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--rh-theme-fill-contrast-static)]">
           {loading ? <RefreshCw aria-hidden="true" className="size-6 animate-spin" strokeWidth={2} /> : <CircleUser aria-hidden="true" className="size-6" strokeWidth={2} />}
         </span>
-        <p className="min-w-0 flex-1 rh-typography-b1-med text-[var(--rh-theme-text-neutral-primary)]">{status}</p>
+        <p className="min-w-0 flex-1 rh-typography-b1m text-[var(--rh-theme-text-neutral-primary)]">{status}</p>
         {!loading && (expanded ? <ChevronUp aria-hidden="true" className="size-5 shrink-0" /> : <ChevronDown aria-hidden="true" className="size-5 shrink-0" />)}
       </button>
 

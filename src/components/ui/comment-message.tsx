@@ -57,7 +57,7 @@ function CommentMessage({
       <Avatar imageSrc={avatarSrc} />
       <div className="grid min-w-0 flex-1 gap-0.5">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
-          <span className="min-w-0 flex-1 truncate rh-typography-b1-med">{author}</span>
+          <span className="min-w-0 flex-1 truncate rh-typography-b1m">{author}</span>
           <span className="shrink-0 rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]">{timestamp}</span>
         </div>
         <p className="rh-typography-b1">{message}</p>

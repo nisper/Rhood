@@ -25,7 +25,7 @@ function SupportLauncher({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
         >
           <div className="mb-4 flex items-start justify-between gap-4">
             <div>
-              <h2 className="rh-typography-b1-med text-[var(--rh-theme-text-neutral-primary)]">Поддержка</h2>
+              <h2 className="rh-typography-b1m text-[var(--rh-theme-text-neutral-primary)]">Поддержка</h2>
               <p className="rh-typography-b2 mt-1 text-[var(--rh-theme-text-neutral-secondary)]">
                 Напиши, если нужна помощь со входом.
               </p>
@@ -44,7 +44,7 @@ function SupportLauncher({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
             </p>
           ) : (
             <form className="grid gap-3" onSubmit={sendMessage}>
-              <label className="rh-typography-b2-med text-[var(--rh-theme-text-neutral-primary)]" htmlFor="support-message">
+              <label className="rh-typography-b2m text-[var(--rh-theme-text-neutral-primary)]" htmlFor="support-message">
                 Сообщение
               </label>
               <textarea

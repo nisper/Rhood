@@ -147,14 +147,14 @@ function PrototypeHome() {
                 className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-x-4"
                 key={section.title}
               >
-                <h2 className="rh-typography-b1-med w-full text-right text-[var(--rh-theme-text-neutral-primary-contrast)] opacity-60">
+                <h2 className="rh-typography-b1m w-full text-right text-[var(--rh-theme-text-neutral-primary-contrast)] opacity-60">
                   {section.title}
                 </h2>
                 <ul aria-label={section.title} className="flex w-full flex-col items-start gap-2 text-left uppercase">
                   {section.items.map((item) => (
                     <li key={item.href}>
                       <a
-                        className="rh-typography-b1-med cursor-pointer text-[var(--rh-theme-text-neutral-primary-contrast)] hover:underline"
+                        className="rh-typography-b1m cursor-pointer text-[var(--rh-theme-text-neutral-primary-contrast)] hover:underline"
                         href={item.href}
                       >
                         {item.label}

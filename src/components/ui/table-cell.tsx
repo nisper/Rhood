@@ -240,7 +240,7 @@ function TableCell({
         <div className={cn("flex min-h-5 w-full items-center gap-1", contentAlignmentClasses[resolvedAlignment])}>
           <span className={cn(
           isHead
-            ? "rh-typography-b2-med min-w-0 text-[var(--rh-theme-text-neutral-primary)]"
+            ? "rh-typography-b2m min-w-0 text-[var(--rh-theme-text-neutral-primary)]"
             : cn(bodyTextClass, "min-w-0"),
             isContentWidth ? "whitespace-nowrap" : "break-words",
           )}>

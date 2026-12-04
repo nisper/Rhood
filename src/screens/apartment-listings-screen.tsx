@@ -1882,7 +1882,7 @@ export function ApartmentListingsScreen({
       </main>
       {!isMapView && <Footer className="mt-8" />}
       {!isMyListings && !isMapView && (
-        <div className="fixed inset-x-2 bottom-6 z-40 md:left-auto md:right-6">
+        <div className="fixed inset-x-2 bottom-2 z-40 md:bottom-6 md:left-auto md:right-6">
           <CornerBanner variant={isArchive ? "archive" : "base"} />
         </div>
       )}

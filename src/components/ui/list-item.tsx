@@ -94,7 +94,7 @@ function ListItem({
           className={cn(
             "break-words",
             fontWeight === "medium"
-              ? "rh-typography-b1-med"
+              ? "rh-typography-b1m"
               : "rh-typography-b1",
           )}
         >

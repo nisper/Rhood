@@ -1,4 +1,5 @@
 import * as React from "react";
+import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 
@@ -18,6 +19,11 @@ function CornerBanner({ onDismiss, variant = "archive" }: CornerBannerProps) {
   };
 
   return (
+    <>
+    {createPortal(
+      <div aria-hidden="true" className="corner-banner-backdrop-enter fixed inset-0 z-30 bg-[var(--rh-theme-surface-backdrop)] md:hidden" onClick={dismiss} />,
+      document.body,
+    )}
     <aside
       aria-label={variant === "archive" ? "Об архиве объявлений" : "О работе с объектами"}
       className={`archive-overlay-enter relative box-border flex h-[380px] w-full max-w-[calc(100vw-16px)] md:w-[330px] md:max-w-[calc(100vw-32px)] flex-col items-center justify-end gap-[var(--rh-sizing-base-module-2)] rounded-[var(--rh-sizing-border-radius-xlg)] px-[var(--rh-sizing-base-module-2-5)] pb-[var(--rh-sizing-base-module-2-5)] pt-[var(--rh-sizing-base-module-2-5)] text-center ${variant === "archive" ? "text-[var(--rh-theme-text-neutral-primary-contrast)] overflow-hidden" : "text-[var(--rh-theme-text-neutral-primary)] overflow-visible"}`}
@@ -66,7 +72,7 @@ function CornerBanner({ onDismiss, variant = "archive" }: CornerBannerProps) {
               {"Объявления, опубликованные за последние 6\u00a0месяцев и\u00a0уже снятые с публикации"}
             </>
           ) : (
-            "Цена, ликвидность, новизна объявления и интерес покупателей — ориентиры для твоего решения."
+            "Цена, ликвидность, новизна объявления и\u00a0интерес покупателей — ориентиры\u00a0для\u00a0твоего решения."
           )}
         </p>
       </div>
@@ -81,6 +87,7 @@ function CornerBanner({ onDismiss, variant = "archive" }: CornerBannerProps) {
         Буду пользоваться
       </Button>
     </aside>
+    </>
   );
 }
 

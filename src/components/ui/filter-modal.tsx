@@ -286,7 +286,7 @@ function EmptySavedSearches() {
   return (
     <div className="grid h-full min-h-0 place-items-center p-6 text-center">
       <div className="grid gap-1">
-        <p className="rh-typography-b1-med">Пока нет сохранённых поисков</p>
+        <p className="rh-typography-b1m">Пока нет сохранённых поисков</p>
         <p className="rh-typography-b1 text-[var(--rh-theme-text-neutral-secondary)]">
           Настройте фильтры и сохраните поиск — он появится здесь.
         </p>

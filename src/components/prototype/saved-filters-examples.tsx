@@ -45,7 +45,7 @@ function SavedFiltersExamples() {
         description="Карточки показывают создание фильтра и три состояния подписки. Нажми на карандаш, чтобы открыть все параметры сохранённого поиска, включая его название."
         panels={[
           <div className="grid min-w-0 content-start gap-2 rounded-xl bg-white p-4">
-            <p className="rh-typography-b2-med">Создание нового</p>
+            <p className="rh-typography-b2m">Создание нового</p>
             <SavedFilterCard
               details={describeSavedSearch(availableValues)}
               name={draftName}
@@ -55,18 +55,18 @@ function SavedFiltersExamples() {
             />
           </div>,
           <div className="grid min-w-0 content-start gap-2 rounded-xl bg-white p-4">
-            <p className="rh-typography-b2-med">Созданный</p>
+            <p className="rh-typography-b2m">Созданный</p>
             <SavedFilterCard details={describeSavedSearch(availableValues)} name={availableName} onEdit={() => setEditingSearch({
               name: availableName,
               values: structuredClone(availableValues),
             })} onDelete={() => undefined} onSubscriptionChange={(checked) => setAvailableSubscription(checked ? "subscribed" : "available")} subscription={availableSubscription} />
           </div>,
           <div className="grid min-w-0 content-start gap-2 rounded-xl bg-white p-4">
-            <p className="rh-typography-b2-med">Созданный, с активной подпиской</p>
+            <p className="rh-typography-b2m">Созданный, с активной подпиской</p>
             <SavedFilterCard details={describeSavedSearch(availableValues)} name="Фильтр, на который уже подписались" onEdit={() => undefined} onDelete={() => undefined} onSubscriptionChange={(checked) => setActiveSubscription(checked ? "subscribed" : "available")} subscription={activeSubscription} />
           </div>,
           <div className="grid min-w-0 content-start gap-2 rounded-xl bg-white p-4">
-            <p className="rh-typography-b2-med">Созданный, подписка недоступна</p>
+            <p className="rh-typography-b2m">Созданный, подписка недоступна</p>
             <SavedFilterCard details={`${describeSavedSearch(availableValues)}, поиск по области, Содержит слова в объявлении: Переуступка, срочно, без залога`} name="Фильтр с неподдерживаемыми параметрами" onEdit={() => undefined} onDelete={() => undefined} subscription="unavailable" />
           </div>,
         ]}

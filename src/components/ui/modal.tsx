@@ -24,6 +24,7 @@ type ModalProps = Omit<React.ComponentProps<"div">, "title"> & {
   description?: React.ReactNode;
   footer?: React.ReactNode;
   headerContent?: React.ReactNode;
+  icon?: React.ReactNode;
   hasFooter?: boolean;
   maxWidth?: React.CSSProperties["maxWidth"];
   onOpenChange?: (open: boolean) => void;
@@ -134,6 +135,7 @@ function Modal({
   description,
   footer,
   headerContent,
+  icon,
   hasFooter = Boolean(footer),
   maxWidth = 480,
   onOpenChange,
@@ -272,6 +274,8 @@ function Modal({
           closeButton={showCloseButton}
           description={description}
           headerContent={headerContent}
+          icon={icon}
+          isMobile={resolvedPresentation === "bottom-sheet"}
           onClose={requestClose}
           title={title}
           titleAs={titleAs}
