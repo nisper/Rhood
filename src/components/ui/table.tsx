@@ -17,6 +17,8 @@ type TableColumn = {
   key: string
   /** Horizontal alignment applied to every cell in the column. */
   alignment?: "left" | "center" | "right"
+  /** Minimum width in pixels, shared by the header and body cells. */
+  minWidth?: number
 }
 
 type TableProps = React.ComponentProps<"div"> & {
@@ -51,6 +53,11 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
   const tableChildren = React.Children.toArray(children)
   const stickyHeaderContent = stickyHeader ? tableChildren[0] : null
   const bodyChildren = stickyHeader ? tableChildren.slice(1) : tableChildren
+  const resolvedMinWidth = minWidth ?? (
+    columns.length > 0 && columns.every(column => column.minWidth !== undefined)
+      ? columns.reduce((total, column) => total + column.minWidth!, bordered ? 2 : 0)
+      : undefined
+  )
 
   return (
     <TableSelectionContext.Provider value={selection ?? null}>
@@ -75,7 +82,7 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
                     bordered && "rounded-t-[var(--rh-sizing-common-input-shape-border-radius)] border-x border-t border-b border-[var(--parser-border-light)]",
                   )}
                   style={{
-                    minWidth,
+                    minWidth: resolvedMinWidth,
                   }}
                 >
                   {stickyHeaderContent}
@@ -95,7 +102,7 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
                   "flex min-w-max flex-col items-stretch rounded-b-[var(--rh-sizing-common-input-shape-border-radius)] overflow-visible [&>[role=row]:last-child]:overflow-hidden [&>[role=row]:last-child]:rounded-b-[var(--rh-sizing-common-input-shape-border-radius)]",
                   bordered && "border border-t-0 border-[var(--parser-border-light)]",
                 )}
-                style={{ ...style, minWidth }}
+                style={{ ...style, minWidth: resolvedMinWidth }}
               >
                 {bodyChildren}
               </div>
@@ -111,7 +118,7 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
                 className,
               )}
               role="table"
-              style={{ ...style, minWidth }}
+              style={{ ...style, minWidth: resolvedMinWidth }}
             >
               {children}
             </div>

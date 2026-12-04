@@ -191,20 +191,20 @@ const archiveColumnsByPropertyType: Record<ArchivePropertyType, ArchiveColumn[]>
   ],
 };
 
-const resultTableColumns = [
-  { key: "selection", alignment: "left" },
-  { key: "address", alignment: "left" },
-  { key: "call", alignment: "center" },
-  { key: "price", alignment: "right" },
-  { key: "source", alignment: "left" },
-  { key: "publishedAt", alignment: "left" },
-  { key: "status", alignment: "left" },
-  { key: "actions", alignment: "center" },
-] as const;
 const CALL_COLUMN_WIDTH = 56;
 const BUYER_COLUMN_WIDTH = 55;
 const PRICE_COLUMN_WIDTH = 128;
 const PUBLISHED_AT_COLUMN_WIDTH = 160;
+const resultTableColumns = [
+  { key: "selection", alignment: "left", minWidth: 36 },
+  { key: "address", alignment: "left", minWidth: 360 },
+  { key: "call", alignment: "center", minWidth: CALL_COLUMN_WIDTH },
+  { key: "price", alignment: "right", minWidth: PRICE_COLUMN_WIDTH },
+  { key: "source", alignment: "left", minWidth: 190 },
+  { key: "publishedAt", alignment: "left", minWidth: PUBLISHED_AT_COLUMN_WIDTH },
+  { key: "status", alignment: "left", minWidth: 236 },
+  { key: "actions", alignment: "center", minWidth: 118 },
+] as const;
 
 const archiveTableColumnsByPropertyType = {
   Квартиры: [
@@ -717,7 +717,6 @@ function ResultHeader({
         width={36}
       />
       <TableCell
-        className="min-w-[300px]"
         column="address"
         helpIcon={false}
         role="head"
@@ -1075,6 +1074,7 @@ function ListingsTable({
 }) {
   const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
   const tableHiddenColumns = new Set<ColumnKey>([...hiddenColumns, "buyer", "liquidity"]);
+  const hiddenColumnKeys: ReadonlySet<string> = tableHiddenColumns;
   const sortedListings = [...tableListings]
     .sort((first, second) => {
       if (!sort) return 0;
@@ -1123,8 +1123,7 @@ function ListingsTable({
     <Table
       bordered
       className={className}
-      columns={resultTableColumns}
-      minWidth={1600}
+      columns={resultTableColumns.filter(column => !hiddenColumnKeys.has(column.key))}
       stickyHeader
       selection={{
         onSelectedIdsChange: setSelectedIds,

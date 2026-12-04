@@ -149,7 +149,8 @@ function TableCell({
   const isSelectionCell = isCheckbox && tableSelection !== null && (isHead || rowId !== undefined)
   const resolvedChecked = isSelectionCell ? (isHead ? allOnPageSelected : selectedIdSet.has(rowId!)) : checked
   const resolvedIndeterminate = isSelectionCell && isHead ? someOnPageSelected : indeterminate
-  const columnAlignment = tableColumns.find((tableColumn) => tableColumn.key === column)?.alignment
+  const columnSettings = tableColumns.find((tableColumn) => tableColumn.key === column)
+  const columnAlignment = columnSettings?.alignment
   const resolvedAlignment = columnAlignment ?? (isNumber ? "right" : "left")
   const bodyTextClass = isNumber
     ? textSize === "b1"
@@ -222,6 +223,7 @@ function TableCell({
         paddingBlock: adjustedVerticalPadding ?? style?.paddingBlock,
         flexBasis: fixedWidth,
         width: fixedWidth,
+        minWidth: columnSettings?.minWidth ?? style?.minWidth,
       }}
     >
       {isCheckbox && <Checkbox aria-label={isHead ? "Выбрать все строки" : "Выбрать строку"} checked={resolvedChecked} className="min-h-0 p-0" indeterminate={resolvedIndeterminate} label={false} onChange={event => handleCheckedChange(event.target.checked)} size="sm" />}
