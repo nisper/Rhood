@@ -2,6 +2,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { Copy, Flame, MessageSquareText, MoreHorizontal, Phone, TriangleAlert } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Chip } from "@/components/ui/chip";
 import { ButtonFavorite } from "@/components/ui/button-favorite";
@@ -12,6 +13,7 @@ import { MenuItemSingleSelect } from "@/components/ui/menu-item-single-select";
 import { ObjectPriceCell, type ObjectPriceColor } from "@/components/ui/object-price-cell";
 import type { PriceHistoryEntry } from "@/components/ui/price-history";
 import { ObjectIndicatorContent } from "@/components/ui/object-indicator-content";
+import { objectTableColumnWidths } from "@/components/ui/object-table-columns";
 import { TableCell } from "@/components/ui/table-cell";
 import { TableRow } from "@/components/ui/table-row";
 
@@ -74,9 +76,6 @@ type ObjectRowProps = {
   onCommentsClick?: () => void;
 };
 
-const CALL_COLUMN_WIDTH = 56;
-const BUYER_COLUMN_WIDTH = 55;
-const PUBLISHED_AT_COLUMN_WIDTH = 160;
 
 function ObjectRow({
   children,
@@ -162,9 +161,8 @@ function ObjectRow({
         paddingX
         role="body"
         rowId={id}
-        compact
         type="checkbox"
-        width={36}
+        width={objectTableColumnWidths.selection}
       />
 
       <TableCell
@@ -176,13 +174,12 @@ function ObjectRow({
         ) : undefined}
         custom
         role="body"
-        compact
         type="text"
         width="fill"
       >
-        <div className="flex min-h-5 flex-col text-sm leading-5 tracking-[0.17px]">
+        <div className="flex min-h-5 min-w-0 w-full flex-col rh-typography-b2">
           <div className="flex min-h-5 items-center gap-1">
-            {indicator?.icon === "flame" && <Flame aria-label="Огонь" className="size-5 shrink-0 text-[#C09D7A]" fill="currentColor" />}
+            {indicator?.icon === "flame" && <Flame aria-label="Огонь" className="size-[var(--rh-sizing-typography-line-height-sm)] shrink-0 text-[#C09D7A]" fill="currentColor" />}
             <Link
               href="#object-info"
               onClick={(event) => {
@@ -192,24 +189,24 @@ function ObjectRow({
                   onOpen();
                 }
               }}
-              className={viewed ? "text-[var(--rh-theme-text-neutral-primary)]" : undefined}
-              size="b2"
+              tone={viewed ? "secondary" : "neutral"}
+              size="b2m"
             >
               {specs}
             </Link>
             {viewed && <Badge appearance="muted" className="shrink-0" color="neutral">Просмотрен</Badge>}
           </div>
-          <p className={viewed ? "text-[var(--rh-theme-text-neutral-secondary)]" : "text-[var(--parser-text-neutral-primary)]"}>{address}</p>
+          <p className="truncate text-[var(--rh-theme-text-neutral-secondary)]" title={address}>{address}</p>
         </div>
       </TableCell>
 
       {!hiddenColumns.has("buyer") && (
-        <TableCell column="buyer" custom role="body" compact type="number" width={BUYER_COLUMN_WIDTH}>
+        <TableCell column="buyer" custom role="body" type="number" width={objectTableColumnWidths.buyer}>
           <p className="w-full rh-typography-b2-mono text-right">{buyerCount}</p>
         </TableCell>
       )}
 
-      {showCall && <TableCell buttonSize="xsm" column="call" custom role="body" compact type="button" verticalAlign="top" width={CALL_COLUMN_WIDTH}>
+      {showCall && <TableCell buttonSize="xsm" column="call" custom role="body" type="button" verticalAlign="top" width={objectTableColumnWidths.call}>
         <div className="grid">
           <IconButton
             appearance="contrast"
@@ -235,7 +232,7 @@ function ObjectRow({
       )}
 
       {!hiddenColumns.has("liquidity") && (
-        <TableCell column="liquidity" custom role="body" compact type="chip" width={152}>
+        <TableCell column="liquidity" custom role="body" type="chip" width={152}>
           <Chip appearance="muted" className="self-start" color="neutral" icon={false} propDelete={false} size="sm">
             {liquidity}
           </Chip>
@@ -243,9 +240,9 @@ function ObjectRow({
       )}
 
       {!hiddenColumns.has("source") && (
-        <TableCell column="source" custom role="body" compact type="text" width={190}>
-          <div className="flex min-h-5 min-w-0 flex-col text-sm leading-5 tracking-[0.17px]">
-            <Link href={sourceHref} onClick={(event) => event.stopPropagation()} rel="noreferrer" size="b2" target="_blank">
+        <TableCell column="source" custom role="body" type="text" width={objectTableColumnWidths.source}>
+          <div className="flex min-h-5 min-w-0 flex-col rh-typography-b2">
+            <Link href={sourceHref} onClick={(event) => event.stopPropagation()} rel="noreferrer" size="b2" tone="secondary" target="_blank">
               {source}
             </Link>
             <p className="truncate text-[var(--parser-text-neutral-secondary)]" title={author}>{author}</p>
@@ -254,20 +251,22 @@ function ObjectRow({
       )}
 
       {!hiddenColumns.has("publishedAt") && (
-        <TableCell className="tabular-nums" column="publishedAt" custom role="body" compact type="text" width={PUBLISHED_AT_COLUMN_WIDTH}>
-          <p className="whitespace-nowrap text-sm leading-5 tracking-[0.17px]">{publishedAt}</p>
+        <TableCell className="tabular-nums" column="publishedAt" custom role="body" type="text" width={objectTableColumnWidths.publishedAt}>
+          <p className="rh-typography-b2 whitespace-nowrap text-[var(--rh-theme-text-neutral-secondary)]" title={publishedAt}>
+            {publishedAt.split(", ").map((part, index) => <React.Fragment key={index}>{index > 0 && <br />}{part}</React.Fragment>)}
+          </p>
         </TableCell>
       )}
 
       {!hiddenColumns.has("status") && (
-        <TableCell column="status" custom role="body" compact type="chip" width={236}>
-          <Chip appearance="muted" className="self-start" color="neutral" icon={false} propDelete={false} size="sm">
-            {status}
-          </Chip>
+        <TableCell column="status" custom role="body" type="text" width={objectTableColumnWidths.status}>
+          <p className="rh-typography-b2 text-[var(--rh-theme-text-neutral-secondary)]" title={status}>
+            {status === "Еще не звонили из Rhood" ? "Ещё не звонили" : status}
+          </p>
         </TableCell>
       )}
       {showActions && (
-        <TableCell column="actions" custom role="body" compact type="button" width={118}>
+        <TableCell column="actions" custom role="body" type="button" width={objectTableColumnWidths.actions}>
           <ButtonFavorite
             aria-label={isFavorite ? "Убрать из избранного" : "Добавить в избранное"}
             checked={isFavorite}
@@ -278,19 +277,20 @@ function ObjectRow({
             }}
             size="xsm"
           />
-          <IconButton
+          <Button
             aria-label={commentsCount === undefined ? "Посмотреть комментарии" : `Посмотреть комментарии: ${commentsCount}`}
-            appearance="contrast"
-            counter={commentsCount !== undefined}
-            counterValue={commentsCount}
-            className="p-[var(--spacing)]"
-            icon={<MessageSquareText aria-hidden="true" />}
+            appearance="ghost"
+            endIcon={false}
+            iconOnly={commentsCount === undefined}
+            startIcon={<MessageSquareText aria-hidden="true" />}
             onClick={(event) => {
               event.stopPropagation();
               onCommentsClick?.();
             }}
             size="xsm"
-          />
+          >
+            {commentsCount}
+          </Button>
           <IconButton
             aria-expanded={isActionsMenuOpen}
             aria-haspopup="menu"

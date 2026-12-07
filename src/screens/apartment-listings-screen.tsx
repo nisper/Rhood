@@ -36,6 +36,7 @@ import { MapPriceTag } from "@/components/ui/map-price-tag";
 import { Pagination } from "@/components/ui/pagination";
 import { PhotoGallery } from "@/components/ui/photo-gallery";
 import { Select } from "@/components/ui/select";
+import { objectTableColumnWidths } from "@/components/ui/object-table-columns";
 import { Table } from "@/components/ui/table";
 import { TableCell } from "@/components/ui/table-cell";
 import { TableRow } from "@/components/ui/table-row";
@@ -191,19 +192,19 @@ const archiveColumnsByPropertyType: Record<ArchivePropertyType, ArchiveColumn[]>
   ],
 };
 
-const CALL_COLUMN_WIDTH = 56;
-const BUYER_COLUMN_WIDTH = 55;
-const PRICE_COLUMN_WIDTH = 128;
-const PUBLISHED_AT_COLUMN_WIDTH = 160;
+const CALL_COLUMN_WIDTH = objectTableColumnWidths.call;
+const BUYER_COLUMN_WIDTH = objectTableColumnWidths.buyer;
+const PRICE_COLUMN_WIDTH = objectTableColumnWidths.price;
+const PUBLISHED_AT_COLUMN_WIDTH = objectTableColumnWidths.publishedAt;
 const resultTableColumns = [
-  { key: "selection", alignment: "left", minWidth: 36 },
-  { key: "address", alignment: "left", minWidth: 360 },
+  { key: "selection", alignment: "left", minWidth: objectTableColumnWidths.selection },
+  { key: "address", alignment: "left", minWidth: objectTableColumnWidths.addressMin },
   { key: "call", alignment: "center", minWidth: CALL_COLUMN_WIDTH },
   { key: "price", alignment: "right", minWidth: PRICE_COLUMN_WIDTH },
-  { key: "source", alignment: "left", minWidth: 190 },
+  { key: "source", alignment: "left", minWidth: objectTableColumnWidths.source },
   { key: "publishedAt", alignment: "left", minWidth: PUBLISHED_AT_COLUMN_WIDTH },
-  { key: "status", alignment: "left", minWidth: 236 },
-  { key: "actions", alignment: "center", minWidth: 118 },
+  { key: "status", alignment: "left", minWidth: objectTableColumnWidths.status },
+  { key: "actions", alignment: "center", minWidth: objectTableColumnWidths.actions },
 ] as const;
 
 const archiveTableColumnsByPropertyType = {
@@ -714,7 +715,7 @@ function ResultHeader({
         compact
         sort={false}
         type="checkbox"
-        width={36}
+        width={objectTableColumnWidths.selection}
       />
       <TableCell
         column="address"
@@ -799,7 +800,7 @@ function ResultHeader({
           compact
           sort={false}
           type="text"
-          width={190}
+          width={objectTableColumnWidths.source}
         >
           Источник
         </TableCell>
@@ -831,7 +832,7 @@ function ResultHeader({
           compact
           sort={false}
           type="text"
-          width={236}
+          width={objectTableColumnWidths.status}
         >
           Статус
         </TableCell>
@@ -844,7 +845,7 @@ function ResultHeader({
         compact
         sort={false}
         type="text"
-        width={118}
+        width={objectTableColumnWidths.actions}
       >
         Действия
       </TableCell>
@@ -1130,7 +1131,6 @@ function ListingsTable({
         rowIds: sortedListings.map((listing) => listing.id),
         selectedIds,
       }}
-      verticalBorders
     >
       <ResultHeader
         hiddenColumns={tableHiddenColumns}
@@ -1481,6 +1481,7 @@ export function ApartmentListingsScreen({
   const [leaderboardOpen, setLeaderboardOpen] = React.useState(false);
   const [cardsView, setCardsView] = React.useState(false);
   const isMapView = !isMyListings && cardsView;
+  const isBaseTableView = !isMyListings && !isArchive && !isMapView;
   const mapListObjectCount = isArchive
     ? archiveObjectCountByPropertyType[archivePropertyType]
     : screenListings.length;
@@ -1555,8 +1556,10 @@ export function ApartmentListingsScreen({
       />
       <main className={cn("grid min-w-0 gap-0", isMapView && "min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)]")}>
         <>
-            <section className="py-8">
-              <div className="rhood-layout-container">
+            <section className={isBaseTableView
+              ? "pt-[var(--rh-sizing-base-module-4)] pb-[var(--rh-sizing-base-module-1-5)]"
+              : "py-8"}>
+              <div className={isBaseTableView ? "rhood-page-gutter" : "rhood-layout-container"}>
               {isMyListings ? (
                 <>
                   <h1 className="rh-typography-h2 mb-1 font-[500]">Мои объекты</h1>
@@ -1612,8 +1615,8 @@ export function ApartmentListingsScreen({
                   />
                 ) : (
                   <ObjectFilter
-                    className="mt-6 pt-0"
-                    contentWidth="container"
+                    className={isBaseTableView ? "mt-[var(--rh-sizing-base-module-2)] pt-0" : "mt-6 pt-0"}
+                    contentWidth={isBaseTableView ? "full" : "container"}
                     filters={basePropertyType === "Квартиры"
                       ? ["propertyType", "roominess", "area", "price"]
                       : ["propertyType", "area", "price"]}
@@ -1768,7 +1771,7 @@ export function ApartmentListingsScreen({
         ) : (
           <section
             aria-label={`Список: ${isArchive ? archivePropertyType.toLowerCase() : isMyListings ? "объекты" : basePropertyType.toLowerCase()}`}
-            className="mt-3 min-w-0"
+            className={cn("min-w-0", isBaseTableView ? "mt-[var(--rh-sizing-base-module-3)]" : "mt-3")}
           >
             {cardsView || showMobileCards ? (
               <ListingsCardGrid

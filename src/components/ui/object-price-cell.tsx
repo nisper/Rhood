@@ -2,6 +2,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { PriceHistory, type PriceHistoryEntry } from "@/components/ui/price-history";
+import { objectTableColumnWidths } from "@/components/ui/object-table-columns";
 import { TableCell } from "@/components/ui/table-cell";
 
 type ObjectPriceColor = "neutral" | "success" | "error";
@@ -63,13 +64,12 @@ function ObjectPriceCell({ price, pricePerArea, priceColor = "neutral", priceHis
         onPointerEnter={hasPriceHistory ? (event) => openPriceHistory(event.currentTarget) : undefined}
         onPointerLeave={hasPriceHistory ? scheduleClosePriceHistory : undefined}
         role="body"
-        compact
         tabIndex={hasPriceHistory ? 0 : undefined}
         type="number"
-        width={128}
+        width={objectTableColumnWidths.price}
       >
         <div className="w-full rh-typography-b2-mono text-right">
-          <p className={priceColorClasses[priceColor]}>{formatNumber(price)}</p>
+          <p className={`rh-typography-b2m-mono ${priceColorClasses[priceColor]}`}>{formatNumber(price)}</p>
           <p className="text-[var(--parser-text-neutral-secondary)]">{formatNumber(pricePerArea)}</p>
         </div>
       </TableCell>
