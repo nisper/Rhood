@@ -8,6 +8,7 @@ type TabDirection = "horizontal" | "vertical";
 type TabSize = "b2" | "h2" | "h4";
 
 type TabProps = React.ComponentProps<"div"> & {
+  appearance?: "default" | "contrast";
   direction?: TabDirection;
   indicator?: boolean;
   label?: React.ReactNode;
@@ -23,7 +24,8 @@ function getRootClasses({
   direction,
   indicator,
   selected,
-}: Pick<TabProps, "direction" | "indicator" | "selected">) {
+  appearance,
+}: Pick<TabProps, "direction" | "indicator" | "selected" | "appearance">) {
   const isHorizontal = direction === "horizontal";
 
   if (isHorizontal) {
@@ -31,7 +33,7 @@ function getRootClasses({
       "group relative flex cursor-pointer items-center justify-center gap-[var(--rh-sizing-common-input-gap-sm)]",
       selected &&
         indicator &&
-        "border-b-2 border-[color:var(--rh-theme-text-neutral-primary)]",
+        cn("border-b-2", appearance === "contrast" ? "border-[color:var(--rh-theme-text-neutral-primary-contrast)]" : "border-[color:var(--rh-theme-text-neutral-primary)]"),
       "py-[var(--rh-sizing-tabs-padding-py)]",
     );
   }
@@ -40,12 +42,17 @@ function getRootClasses({
     "group relative flex cursor-pointer items-center justify-center gap-[var(--rh-sizing-common-input-gap-sm)]",
     selected &&
       indicator &&
-      "border-l-2 border-[color:var(--rh-theme-text-neutral-primary)]",
+      cn("border-l-2", appearance === "contrast" ? "border-[color:var(--rh-theme-text-neutral-primary-contrast)]" : "border-[color:var(--rh-theme-text-neutral-primary)]"),
     "px-[var(--rh-sizing-tabs-padding-px)] py-[var(--rh-sizing-tabs-padding-py)]",
   );
 }
 
-function getToneClass(selected: boolean) {
+function getToneClass(selected: boolean, appearance: TabProps["appearance"]) {
+  if (appearance === "contrast") {
+    return selected
+      ? "text-[color:var(--rh-theme-text-neutral-primary-contrast)]"
+      : "text-[color:var(--rh-theme-text-neutral-primary-contrast)] opacity-80 group-hover:opacity-100";
+  }
   return selected
     ? "text-[color:var(--rh-theme-text-neutral-primary)]"
     : "text-[color:var(--rh-theme-text-neutral-secondary)] hover:text-[color:var(--rh-theme-text-neutral-primary)]";
@@ -55,6 +62,7 @@ function getToneClass(selected: boolean) {
  * Parser tab matching the Figma `Tab` component.
  */
 function Tab({
+  appearance = "default",
   className,
   direction = "horizontal",
   indicator = true,
@@ -73,7 +81,7 @@ function Tab({
   return (
     <div
       className={cn(
-        getRootClasses({ direction, indicator, selected }),
+        getRootClasses({ direction, indicator, selected, appearance }),
         className,
       )}
       {...props}
@@ -82,7 +90,9 @@ function Tab({
         <Star
           className={cn(
             "size-[var(--rh-sizing-icon-icon-sm)] shrink-0",
-            isActive
+            appearance === "contrast"
+              ? "text-[color:var(--rh-theme-text-neutral-primary-contrast)]"
+              : isActive
               ? "text-[color:var(--rh-theme-icon-neutral-primary)]"
               : "text-[color:var(--rh-theme-icon-neutral-secondary)] group-hover:text-[color:var(--rh-theme-icon-neutral-primary)]",
           )}
@@ -93,7 +103,7 @@ function Tab({
       <div
         className={cn(
           "flex min-w-px shrink-0 flex-col items-start justify-center gap-0.5 whitespace-nowrap",
-          getToneClass(isActive),
+          getToneClass(isActive, appearance),
         )}
       >
         <p

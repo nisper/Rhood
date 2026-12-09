@@ -1,4 +1,5 @@
 import * as React from "react";
+import { createPortal } from "react-dom";
 
 import { ModalHeader } from "@/components/ui/modal-header";
 import { ModalBody } from "@/components/ui/modal-body";
@@ -99,7 +100,7 @@ function ModalContainer({
     };
   }, [modalContainerId]);
 
-  return (
+  const content = (
     <ModalDismissContext.Provider value={registerClose}>
       <div
         className={cn(
@@ -124,6 +125,10 @@ function ModalContainer({
       </div>
     </ModalDismissContext.Provider>
   );
+
+  return display === "viewport" && typeof document !== "undefined"
+    ? createPortal(content, document.body)
+    : content;
 }
 
 function Modal({

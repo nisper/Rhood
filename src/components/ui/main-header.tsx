@@ -24,6 +24,7 @@ type MainHeaderNavItem = {
 };
 
 type MainHeaderProps = React.ComponentProps<"header"> & {
+  appearance?: "default" | "overlay";
   button?: boolean;
   /** Controls the horizontal width of the header content. */
   contentWidth?: "full" | "container";
@@ -43,6 +44,7 @@ const defaultNavItems: MainHeaderNavItem[] = [
 ];
 
 function MainHeader({
+  appearance = "default",
   button = true,
   className,
   contentWidth = "full",
@@ -84,6 +86,7 @@ function MainHeader({
       <header
         className={cn(
           "w-full overflow-hidden border-b border-[color:var(--rh-theme-border-light)]",
+          appearance === "overlay" && "border-transparent bg-transparent",
           className,
         )}
         {...props}
@@ -96,17 +99,17 @@ function MainHeader({
         >
           {logoHref ? (
             <a aria-label="На главную" className="shrink-0" href={logoHref}>
-              <img alt="Rhood" className="h-6 w-auto" src={logoSrc} />
+              <img alt="Rhood" className={cn("h-6 w-auto", appearance === "overlay" && "brightness-0 invert")} src={logoSrc} />
             </a>
           ) : (
-            <img alt="Rhood" className="h-6 w-auto shrink-0" src={logoSrc} />
+            <img alt="Rhood" className={cn("h-6 w-auto shrink-0", appearance === "overlay" && "brightness-0 invert")} src={logoSrc} />
           )}
 
           {button && (
             <IconButton
               appearance="inherit"
               aria-label="Open menu"
-              className="text-[var(--rh-theme-icon-neutral-primary)]"
+              className={appearance === "overlay" ? "text-[var(--rh-theme-text-neutral-primary-contrast)]" : "text-[var(--rh-theme-icon-neutral-primary)]"}
               icon={<MenuIcon aria-hidden="true" strokeWidth={2} />}
               size="md"
             />
@@ -120,6 +123,7 @@ function MainHeader({
     <header
       className={cn(
         "h-14 w-full border-b border-[color:var(--rh-theme-border-light)]",
+        appearance === "overlay" && "border-transparent bg-transparent",
         className,
       )}
       {...props}
@@ -133,12 +137,12 @@ function MainHeader({
         <div className="flex shrink-0 items-center justify-start">
           {logoHref ? (
             <a aria-label="На главную" href={logoHref}>
-              <img alt="Rhood" className="h-7 w-auto" src={logoSrc} />
+              <img alt="Rhood" className={cn("h-7 w-auto", appearance === "overlay" && "brightness-0 invert")} src={logoSrc} />
             </a>
           ) : (
             <img
               alt="Rhood"
-              className="h-7 w-auto shrink-0"
+              className={cn("h-7 w-auto shrink-0", appearance === "overlay" && "brightness-0 invert")}
               src={logoSrc}
             />
           )}
@@ -164,6 +168,7 @@ function MainHeader({
               );
               const tab = (
                 <Tab
+                  appearance={appearance === "overlay" ? "contrast" : "default"}
                   className="h-full"
                   label={label}
                   selected={item.active}

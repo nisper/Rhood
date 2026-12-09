@@ -8,10 +8,11 @@ import { cn } from "@/lib/utils"
 
 type SelectSize = "lg" | "md" | "sm"
 type SelectContent = "text" | "chips"
-type SelectAppearance = "default" | "ghost" | "neutral"
+type SelectAppearance = "default" | "ghost" | "neutral" | "contrast"
 type SelectState = "default" | "hovered" | "focused"
 
 type SelectProps = Omit<React.ComponentProps<"div">, "content"> & {
+  shape?: "default" | "square"
   appearance?: SelectAppearance
   content?: SelectContent
   disabled?: boolean
@@ -42,19 +43,19 @@ const sizeTokens: Record<
 > = {
   lg: {
     container: "h-[calc(var(--rh-sizing-typography-line-height-md)+var(--rh-sizing-common-input-py-lg)+var(--rh-sizing-common-input-py-lg)+var(--rh-sizing-common-input-shape-border-width)*2)] px-[var(--rh-sizing-common-input-px-lg)] py-[var(--rh-sizing-common-input-py-lg)]",
-    valueText: "rh-typography-b1",
+    valueText: "rh-typography-button",
     helperText: "text-[length:var(--rh-sizing-typography-font-size-xsm)] leading-[var(--rh-sizing-typography-line-height-xsm)] tracking-[var(--rh-sizing-typography-letter-spacing-md)]",
     staticLabel: "text-[length:var(--rh-sizing-typography-font-size-xsm)] leading-[var(--rh-sizing-typography-line-height-xsm)] tracking-[var(--rh-sizing-typography-letter-spacing-md)]",
   },
   md: {
     container: "h-[calc(var(--spacing)*10)] px-[var(--rh-sizing-common-input-px-md)] py-[var(--rh-sizing-common-input-py-md)]",
-    valueText: "rh-typography-b1",
+    valueText: "rh-typography-button",
     helperText: "text-[length:var(--rh-sizing-typography-font-size-xsm)] leading-[var(--rh-sizing-typography-line-height-xsm)] tracking-[var(--rh-sizing-typography-letter-spacing-md)]",
     staticLabel: "text-[length:var(--rh-sizing-typography-font-size-xsm)] leading-[var(--rh-sizing-typography-line-height-xsm)] tracking-[var(--rh-sizing-typography-letter-spacing-md)]",
   },
   sm: {
     container: "h-[calc(var(--spacing)*9)] px-[var(--rh-sizing-common-input-px-sm)] py-[var(--rh-sizing-common-input-py-sm)]",
-    valueText: "rh-typography-b2",
+    valueText: "rh-typography-button-sm",
     helperText: "text-[length:var(--rh-sizing-typography-font-size-xsm)] leading-[var(--rh-sizing-typography-line-height-xsm)] tracking-[var(--rh-sizing-typography-letter-spacing-md)]",
     staticLabel: "text-[length:var(--rh-sizing-typography-font-size-xsm)] leading-[var(--rh-sizing-typography-line-height-xsm)] tracking-[var(--rh-sizing-typography-letter-spacing-md)]",
   },
@@ -83,6 +84,12 @@ function getSurfaceClasses({
 
   if (state === "focused") {
     return "border border-[color:var(--rh-theme-border-focus)] [border-width:var(--rh-sizing-common-input-shape-focused-border-width)] bg-[var(--rh-theme-fill-neutral)] text-[var(--rh-theme-text-neutral-primary)]"
+  }
+
+  if (appearance === "contrast") {
+    return state === "hovered"
+      ? "bg-[var(--rh-theme-fill-contrast-hover)] text-[var(--rh-theme-text-neutral-primary-static)]"
+      : "bg-[var(--rh-theme-fill-contrast)] text-[var(--rh-theme-text-neutral-primary-static)]"
   }
 
   if (state === "hovered") {
@@ -137,6 +144,7 @@ function resolveValue(value: React.ReactNode | undefined, fallback: string) {
 
 function Select({
   appearance = "default",
+  shape = "default",
   className,
   content = "text",
   disabled = false,
@@ -165,9 +173,7 @@ function Select({
   const resolvedState: SelectState = disabled ? "default" : state
   const hasIcon = icon || startIcon
   const resolvedValue = resolveValue(value, "Value")
-  const valueTextClass = appearance === "ghost" && size === "sm"
-    ? "rh-typography-b2m"
-    : sizeTokens[size].valueText
+  const valueTextClass = sizeTokens[size].valueText
   const valueTone = error
     ? "text-[color:var(--rh-theme-text-error)]"
     : disabled
@@ -246,6 +252,7 @@ function Select({
         <div
           className={cn(
             "relative flex w-fit max-w-full items-center rounded-[var(--rh-sizing-common-input-shape-border-radius)] transition-colors duration-150",
+            shape === "square" && "rounded-none",
             size === "lg" ? "gap-[var(--rh-sizing-common-input-gap-lg)]" : "gap-[var(--rh-sizing-common-input-gap-md)]",
             fullWidth && "w-full",
             sizeTokens[size].container,
@@ -254,7 +261,9 @@ function Select({
             disabled ? "cursor-not-allowed" : "cursor-pointer",
             !disabled && !error && resolvedState === "default" && (appearance === "neutral"
               ? "hover:border-[color:var(--rh-theme-border-hover)] hover:bg-[var(--rh-theme-surface-bg)]"
-              : "hover:bg-[var(--rh-theme-fill-neutral-hover)]"),
+              : appearance === "contrast"
+                ? "hover:bg-[var(--rh-theme-fill-contrast-hover)]"
+                : "hover:bg-[var(--rh-theme-fill-neutral-hover)]"),
           )}
         >
         {hasIcon && (
@@ -288,7 +297,7 @@ function Select({
             <span
               className={cn(
               "whitespace-nowrap pr-[calc(var(--spacing)*1)]",
-              size === "lg" ? "pl-[var(--rh-sizing-common-input-px-lg)]" : "pl-[var(--rh-sizing-common-input-px-md)]",
+                size === "lg" ? "pl-[var(--rh-sizing-common-input-px-lg)]" : "pl-[var(--rh-sizing-common-input-px-md)]",
                 valueTone,
                 valueTextClass,
               )}

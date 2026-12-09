@@ -33,6 +33,7 @@ type LegacyButtonSize = "default" | "icon"
 
 type ButtonProps = React.ComponentProps<"button"> & {
   appearance?: ButtonAppearance
+  shape?: "default" | "square"
   asChild?: boolean
   counter?: boolean
   counterValue?: React.ReactNode
@@ -242,6 +243,7 @@ function renderIcon(icon: React.ReactNode | boolean | undefined) {
 function Button({
   appearance,
   asChild = false,
+  shape = "default",
   children,
   className,
   counter = false,
@@ -274,6 +276,7 @@ function Button({
     <Comp
       className={cn(
         "inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[var(--rh-sizing-common-input-shape-border-radius)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--rh-theme-text-neutral-focus)] disabled:pointer-events-none disabled:cursor-not-allowed",
+        shape === "square" && "rounded-none",
         typographyClasses[resolvedSize],
         sizeClasses[resolvedSize],
         horizontalPaddingClasses[resolvedSize][resolvedAppearance === "ghost" ? "ghost" : "default"],

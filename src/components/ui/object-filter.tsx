@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { Chip } from "@/components/ui/chip"
 import { Confirm } from "@/components/ui/confirm"
 import { EmptySavedSearches, FilterModal } from "@/components/ui/filter-modal"
 import { createDefaultFilterModalValues, type FilterModalValues } from "@/components/ui/filter-modal-values"
@@ -52,6 +53,14 @@ type SavedFilter = {
 }
 
 type ObjectFilterProps = React.ComponentProps<"section"> & {
+  surface?: "default" | "transparent"
+  controlsAppearance?: "default" | "contrast"
+  controlsSize?: "sm" | "md" | "lg"
+  groupedControls?: boolean
+  showSelectedFilters?: boolean
+  showFilterActions?: boolean
+  showClearFilters?: boolean
+  align?: "start" | "center"
   contentWidth?: "full" | "container" | "none"
   filters?: ObjectFilterKey[]
   propertyType?: string
@@ -138,6 +147,9 @@ function formatPriceValue(start: string, end: string) {
 }
 
 function renderQuickRangeFilter({
+  shape = "default",
+  size,
+  appearance,
   expanded,
   endValue,
   groupThousands = false,
@@ -149,6 +161,9 @@ function renderQuickRangeFilter({
   value,
   width,
 }: {
+  size: "sm" | "md" | "lg"
+  shape?: "default" | "square"
+  appearance: "default" | "contrast"
   expanded: boolean
   endValue: string
   groupThousands?: boolean
@@ -162,6 +177,8 @@ function renderQuickRangeFilter({
 }) {
   return (
     <Select
+      appearance={appearance}
+      shape={shape}
       aria-label={label}
       className={cn((startValue || endValue) && "tabular-nums")}
       expanded={expanded}
@@ -204,7 +221,7 @@ function renderQuickRangeFilter({
       )}
       onClick={() => onExpandedChange(!expanded)}
       onExpandedChange={onExpandedChange}
-      size="sm"
+      size={size}
       value={value}
     />
   )
@@ -230,6 +247,9 @@ function readSavedFilters(): SavedFilter[] {
 }
 
 function ArchiveFilterSelect({
+  shape = "default",
+  size = "sm",
+  appearance = "default",
   label,
   multiSelect = false,
   value: controlledValue,
@@ -239,6 +259,9 @@ function ArchiveFilterSelect({
   onSelectedValuesChange,
   options,
 }: {
+  size?: "sm" | "md" | "lg"
+  shape?: "default" | "square"
+  appearance?: "default" | "contrast"
   label: string
   multiSelect?: boolean
   value?: string
@@ -263,6 +286,8 @@ function ArchiveFilterSelect({
   return (
     <div className={expanded ? "relative z-40" : "relative"} ref={menuRef}>
       <Select
+        appearance={appearance}
+        shape={shape}
         expanded={expanded}
         label={false}
         menu={
@@ -319,7 +344,7 @@ function ArchiveFilterSelect({
         }
         onClick={() => setExpanded((current) => !current)}
         onExpandedChange={setExpanded}
-        size="sm"
+        size={size}
         value={displayValue}
       />
     </div>
@@ -328,6 +353,14 @@ function ArchiveFilterSelect({
 
 function ObjectFilter({
   className,
+  surface = "default",
+  controlsAppearance = "default",
+  controlsSize = "sm",
+  groupedControls = false,
+  showSelectedFilters = false,
+  showFilterActions = true,
+  showClearFilters = showFilterActions,
+  align = "start",
   contentWidth = "full",
   filters = defaultFilters,
   propertyType,
@@ -364,7 +397,7 @@ function ObjectFilter({
     onValuesChange?.(next)
   }
   const isFilterModified = Object.entries(values).some(([key, value]) => {
-    if (key === "propertyType") return value !== initialPropertyType.current
+    if (key === "propertyType") return false
     if (Array.isArray(value)) return value.length > 0
     return value !== ""
   })
@@ -556,10 +589,37 @@ function ObjectFilter({
         ? "rhood-page-gutter"
         : ""
 
+  const selectedFilters: { key: string; label: string; onRemove?: () => void }[] = []
+  for (const key of ["city", "roominess", "source", "author"] as const) {
+    for (const value of values[key]) {
+      selectedFilters.push({
+        key: `${key}-${value}`,
+        label: key === "roominess" ? value === "Студия" ? value : `${value} комн.` : value,
+        onRemove: () => updateValues({ [key]: values[key].filter((item) => item !== value) }),
+      })
+    }
+  }
+  if (values.areaStart) {
+    selectedFilters.push({
+      key: "areaStart", label: `от ${values.areaStart} м²`,
+      onRemove: () => updateValues({ areaStart: "" }),
+    })
+  }
+  if (values.areaEnd) {
+    selectedFilters.push({
+      key: "areaEnd", label: `до ${values.areaEnd} м²`,
+      onRemove: () => updateValues({ areaEnd: "" }),
+    })
+  }
+  if (values.priceStart || values.priceEnd) {
+    selectedFilters.push({ key: "price", label: formatPriceValue(values.priceStart, values.priceEnd), onRemove: () => updateValues({ priceStart: "", priceEnd: "" }) })
+  }
+
   return (
     <section
       className={cn(
-        "relative w-full overflow-visible bg-[var(--rh-theme-surface-bg)] pt-4",
+        "relative w-full overflow-visible pt-4",
+        surface === "default" && "bg-[var(--rh-theme-surface-bg)]",
         className,
       )}
       onChange={(event) => {
@@ -567,36 +627,42 @@ function ObjectFilter({
       }}
       {...props}
     >
-      <div className={cn(contentWidthClass, "overflow-visible")}>
-        <div className="flex flex-wrap items-start gap-1 overflow-visible">
+      <div className={cn(contentWidthClass, groupedControls ? "min-w-0 overflow-x-auto" : "overflow-visible")}>
+        <div className={cn("flex items-start", groupedControls ? "w-max flex-nowrap gap-0 [&>*]:shrink-0 overflow-hidden rounded-[var(--rh-sizing-common-input-shape-border-radius)] bg-[var(--rh-theme-fill-contrast)] [&>*:not(:last-child)]:relative [&>*:not(:last-child)]:after:pointer-events-none [&>*:not(:last-child)]:after:absolute [&>*:not(:last-child)]:after:inset-y-3 [&>*:not(:last-child)]:after:right-0 [&>*:not(:last-child)]:after:z-10 [&>*:not(:last-child)]:after:w-px [&>*:not(:last-child)]:after:bg-[var(--rh-theme-border-light)] [&>*:not(:last-child)]:after:content-[''] [&>*:not(:last-child):hover]:after:opacity-0 [&>*:has(+*:hover)]:after:opacity-0" : "flex-wrap gap-1 overflow-visible", align === "center" && (groupedControls ? "mx-auto justify-center" : "justify-center"))}>
           {showFiltersButton && (
             <Button
-              appearance="default"
+              appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize}
               endIcon={false}
               onClick={() => {
                 setEditingFilterId(null)
                 setModalValues(getModalSnapshotFromQuickFilters())
                 setIsFiltersModalOpen(true)
               }}
-              size="sm"
               startIcon={<Settings2 aria-hidden="true" strokeWidth={2} />}
             >
               Фильтры
             </Button>
           )}
           {filters.includes("city") && (
-            <ArchiveFilterSelect label="Город" multiSelect options={cityOptions} selectedValues={values.city} onSelectedValuesChange={(city) => updateValues({ city })} />
+            <ArchiveFilterSelect appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize} label="Город" multiSelect options={cityOptions} selectedValues={values.city} onSelectedValuesChange={(city) => updateValues({ city })} />
           )}
           {filters.includes("propertyType") && propertyTypeControl === "segmented" && (
             <SegmentedControl aria-label="Тип недвижимости" onValueChange={(value) => {
               updateValues({ propertyType: value as string })
               onPropertyTypeChange?.(value as string)
-            }} size="sm" value={values.propertyType}>
+            }} size={controlsSize} value={values.propertyType}>
               {propertyTypeOptions.map((option) => <Segment key={option} value={option}>{option}</Segment>)}
             </SegmentedControl>
           )}
           {filters.includes("propertyType") && propertyTypeControl === "select" && (
             <ArchiveFilterSelect
+              appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize}
               label={values.propertyType}
               value={values.propertyType}
               onValueChange={(nextPropertyType) => {
@@ -607,10 +673,15 @@ function ObjectFilter({
             />
           )}
           {filters.includes("crmStatus") && (
-            <ArchiveFilterSelect label="Статус в CRM" value={crmStatus} onValueChange={(value) => onCrmStatusChange?.(value)} options={crmStatusOptions} />
+            <ArchiveFilterSelect appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize} label="Статус в CRM" value={crmStatus} onValueChange={(value) => onCrmStatusChange?.(value)} options={crmStatusOptions} />
           )}
           {filters.includes("roominess") && (
             <Select
+              appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize}
               aria-label="Количество комнат"
               expanded={expandedQuickFilter === "roominess"}
               label={false}
@@ -651,11 +722,13 @@ function ObjectFilter({
               )}
               onClick={() => setExpandedQuickFilter((current) => current === "roominess" ? null : "roominess")}
               onExpandedChange={(expanded) => setExpandedQuickFilter(expanded ? "roominess" : null)}
-              size="sm"
               value={formatRoominessValue(values.roominess)}
             />
           )}
           {filters.includes("area") && renderQuickRangeFilter({
+            appearance: controlsAppearance,
+            shape: groupedControls ? "square" : "default",
+            size: controlsSize,
             expanded: expandedQuickFilter === "area",
             endValue: values.areaEnd,
             label: "Площадь",
@@ -675,6 +748,9 @@ function ObjectFilter({
             width: "!w-[200px]",
           })}
           {filters.includes("price") && renderQuickRangeFilter({
+            appearance: controlsAppearance,
+            shape: groupedControls ? "square" : "default",
+            size: controlsSize,
             expanded: expandedQuickFilter === "price",
             endValue: values.priceEnd,
             groupThousands: true,
@@ -688,6 +764,9 @@ function ObjectFilter({
           })}
           {filters.includes("source") && (
             <ArchiveFilterSelect
+              appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize}
               label="Источник"
               multiSelect
               selectedValues={values.source}
@@ -697,6 +776,9 @@ function ObjectFilter({
           )}
           {filters.includes("author") && (
             <ArchiveFilterSelect
+              appearance={controlsAppearance}
+              shape={groupedControls ? "square" : "default"}
+              size={controlsSize}
               label="Автор"
               multiSelect
               selectedValues={values.author}
@@ -704,23 +786,44 @@ function ObjectFilter({
               options={["Частное лицо", "Агентство"]}
             />
           )}
-          {isFilterModified && (
+          {showFilterActions && isFilterModified && (
             <>
               <Button
                 appearance="ghost"
                 endIcon={false}
                 disabled={savedFilters.length >= 10}
                 onClick={() => openSaveDialog()}
-                size="sm"
+                size={controlsSize}
                 startIcon={<Search aria-hidden="true" strokeWidth={2} />}
               >
                 Сохранить поиск
               </Button>
-              <IconButton aria-label="Очистить фильтры" appearance="ghost" icon={<X aria-hidden="true" strokeWidth={2} />} onClick={resetFilters} size="sm" title="Очистить" />
             </>
+          )}
+          {showClearFilters && isFilterModified && (
+            <Button
+              aria-label="Очистить фильтры"
+              appearance={controlsAppearance === "contrast" ? "contrast" : "ghost"}
+              shape={groupedControls ? "square" : "default"}
+              iconOnly
+              startIcon={<X aria-hidden="true" strokeWidth={2} />}
+              endIcon={false}
+              onClick={resetFilters}
+              size={controlsSize}
+              title="Очистить"
+            />
           )}
         </div>
       </div>
+      {showSelectedFilters && selectedFilters.length > 0 && (
+        <div aria-label="Выбранные параметры фильтра" className={cn(contentWidthClass, "mt-3 flex flex-wrap gap-2", align === "center" && "justify-center")}>
+          {selectedFilters.map((filter) => (
+            <Chip key={filter.key} appearance="default" color={controlsAppearance === "contrast" ? "contrast" : "neutral"} icon={false} remove={Boolean(filter.onRemove)} onRemove={filter.onRemove} size="sm">
+              {filter.label}
+            </Chip>
+          ))}
+        </div>
+      )}
       <SnackbarViewport button={false} close={false} icon={false} notices={notices} />
       {isFiltersModalOpen && (
         <FilterModal

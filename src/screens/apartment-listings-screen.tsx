@@ -1419,8 +1419,10 @@ function ListingsCardGrid({
 
 export function ApartmentListingsScreen({
   view = "base",
+  renderHeader,
 }: {
   view?: "base" | "my" | "archive";
+  renderHeader?: (content: { title: React.ReactNode; filters: React.ReactNode; navigation: React.ReactNode }) => React.ReactNode;
 }) {
   const isMyListings = view === "my";
   const isArchive = view === "archive";
@@ -1548,20 +1550,7 @@ export function ApartmentListingsScreen({
     setSelectedListing(listing);
   }
 
-  return (
-    <div className={cn(
-      "overflow-x-clip bg-[var(--rh-theme-surface-bg)] text-[var(--parser-text-neutral-primary)]",
-      isMapView ? "flex h-svh flex-col overflow-hidden" : "min-h-screen",
-    )}>
-      <MainHeader
-        contentWidth="container"
-        logoHref="/Rhood/"
-        navItems={getNavItems(view)}
-      />
-      <main className={cn("grid min-w-0 gap-0", isMapView && "min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)]")}>
-        <>
-            <section className="py-8">
-              <div className="rhood-layout-container">
+  const headerTitle = <>
               {isMyListings ? (
                 <>
                   <h1 className="rh-typography-h2 mb-1 font-[500]">Мои объекты</h1>
@@ -1605,23 +1594,33 @@ export function ApartmentListingsScreen({
                   showFiltersButton={false}
                 />
               )}
-              </div>
+
+  </>;
+  const headerFilters = <>
               {!isMyListings && (
                 isArchive ? (
                   <ObjectFilter
-                    className="mt-6 pt-0"
-                    contentWidth="container"
+                    className={renderHeader ? "pt-0" : "mt-6 pt-0"}
+                    contentWidth={renderHeader ? "none" : "container"}
                     propertyType={archivePropertyType}
                     onPropertyTypeChange={(value) => setArchivePropertyType(value as typeof archivePropertyType)}
                     showFiltersButton={false}
                   />
                 ) : (
                   <ObjectFilter
-                    className="mt-6 pt-0"
-                    contentWidth="container"
+                    className={renderHeader ? "pt-0" : "mt-6 pt-0"}
+                    contentWidth={renderHeader ? "none" : "container"}
                     filters={basePropertyType === "Квартиры"
                       ? ["propertyType", "roominess", "area", "price"]
                       : ["propertyType", "area", "price"]}
+                    surface={renderHeader ? "transparent" : "default"}
+                    controlsAppearance={renderHeader ? "contrast" : "default"}
+                    controlsSize={renderHeader ? "lg" : "sm"}
+                    groupedControls={Boolean(renderHeader)}
+                    showSelectedFilters={false}
+                    showFilterActions={!renderHeader}
+                    showClearFilters
+                    align={renderHeader ? "center" : "start"}
                     onValuesChange={(nextValues) => {
                       setBaseFilterValues(nextValues);
                       setCurrentPage(1);
@@ -1634,11 +1633,37 @@ export function ApartmentListingsScreen({
                   />
                 )
               )}
-            </section>
+
+  </>;
+
+  const navigation = (
+    <MainHeader
+      appearance={renderHeader ? "overlay" : "default"}
+      contentWidth="container"
+      logoHref="/Rhood/"
+      navItems={getNavItems(view)}
+    />
+  );
+
+  return (
+    <div className={cn(
+      "overflow-x-clip bg-[var(--rh-theme-surface-bg)] text-[var(--parser-text-neutral-primary)]",
+      isMapView ? "flex h-svh flex-col overflow-hidden" : "min-h-screen",
+    )}>
+      {!renderHeader && navigation}
+      <main className={cn("grid min-w-0 gap-0", isMapView && "min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)]")}>
+        <>
+            {renderHeader ? renderHeader({ title: headerTitle, filters: headerFilters, navigation }) : (
+              <section className="py-8">
+                <div className="rhood-layout-container">{headerTitle}</div>
+                {headerFilters}
+              </section>
+            )}
             {!isMapView && <section
               aria-label="Управление выдачей"
-              className="mx-[var(--rh-sizing-layout-edge-to-edge-wrapper)]"
+              className={cn(renderHeader && "relative -mt-4 rounded-t-[var(--rh-sizing-border-radius-xlg)] bg-[var(--rh-theme-surface-bg)] pt-3")}
             >
+              <div className="mx-[var(--rh-sizing-layout-edge-to-edge-wrapper)]">
               <TableToolbar
                 archive={isArchive}
                 archivePropertyType={archivePropertyType}
@@ -1654,6 +1679,7 @@ export function ApartmentListingsScreen({
                 showColumns={!showMobileCards}
                 sort={sort}
               />
+              </div>
             </section>}
         </>
         {isMapView ? (

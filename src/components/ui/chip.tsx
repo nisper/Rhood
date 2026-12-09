@@ -14,6 +14,7 @@ type ChipProps = React.ComponentProps<"div"> & {
   icon?: boolean
   label?: boolean
   remove?: boolean
+  onRemove?: () => void
   propDelete?: boolean
   size?: ChipSize
 }
@@ -148,6 +149,7 @@ function Chip({
   label = true,
   propDelete,
   remove,
+  onRemove,
   size = "lg",
   ...props
 }: ChipProps) {
@@ -196,6 +198,7 @@ function Chip({
       {isRemovable && (
         <button
           aria-label="Remove chip"
+          onClick={onRemove}
           className={cn(
             "ml-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full opacity-50 transition-opacity hover:opacity-80",
             sizeTokens[size].deleteSize,
