@@ -3,6 +3,7 @@ import { Component, LayoutDashboard, LogIn } from "lucide-react";
 
 import { ComponentDocs } from "@/components/prototype/component-docs";
 import { LoginScreen } from "@/screens/login-screen";
+import { NewYearExperimentScreen } from "@/screens/new-year-experiment-screen";
 import { ApartmentListingsExperimentScreen } from "@/screens/apartment-listings-experiment-screen";
 import { ApartmentListingsBaseExperimentScreen } from "@/screens/apartment-listings-base-experiment-screen";
 import {
@@ -22,6 +23,14 @@ type PrototypeView = {
 };
 
 const prototypeViews: PrototypeView[] = [
+  {
+    category: "experiment",
+    id: "new-year-experiment",
+    title: "Новогодний RHOOD",
+    homeLabel: "Новогодний RHOOD",
+    icon: LayoutDashboard,
+    View: NewYearExperimentScreen,
+  },
   {
     category: "scene",
     id: "components",
