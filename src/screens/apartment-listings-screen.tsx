@@ -1266,29 +1266,34 @@ function MyListingsTable({
               type="text"
               width={MY_LISTING_DUPLICATES_COLUMN_WIDTH}
             >
-              <div className="flex min-h-5 w-full items-center justify-between gap-1">
-                {duplicateCount > 0 ? (
-                  <Link href="#duplicates" onClick={(event) => event.stopPropagation()} size="b2">
-                    {getObjectCountLabel(duplicateCount)}
-                  </Link>
-                ) : "—"}
-                {duplicatePriceStatus && (
-                  <span
-                    aria-label={duplicatePriceStatus === "cheaper" ? "Есть дешевле" : "Есть дороже"}
-                    className={cn(
-                      "flex size-5 shrink-0 items-center justify-center rounded-[var(--rh-sizing-border-radius-md)]",
-                      duplicatePriceStatus === "cheaper"
-                        ? "bg-[var(--rh-theme-fill-error-light)] text-[var(--rh-theme-icon-error)]"
-                        : "bg-[var(--rh-theme-fill-success-light)] text-[var(--rh-theme-icon-success)]",
+              {duplicateCount > 0 || duplicatePriceStatus ? (
+                <Link
+                  className="w-full"
+                  href="#duplicates"
+                  onClick={(event) => event.stopPropagation()}
+                  size="b2"
+                >
+                  <span className="flex min-h-5 w-full items-center gap-1">
+                    {duplicatePriceStatus && (
+                      <span
+                        aria-label={duplicatePriceStatus === "cheaper" ? "Есть дешевле" : "Есть дороже"}
+                        className={cn(
+                          "flex size-5 shrink-0 items-center justify-center rounded-[var(--rh-sizing-border-radius-md)]",
+                          duplicatePriceStatus === "cheaper"
+                            ? "bg-[var(--rh-theme-fill-error-light)] text-[var(--rh-theme-icon-error)]"
+                            : "bg-[var(--rh-theme-fill-success-light)] text-[var(--rh-theme-icon-success)]",
+                        )}
+                        role="img"
+                      >
+                        {duplicatePriceStatus === "cheaper"
+                          ? <ChevronsDown aria-hidden="true" className="size-4" />
+                          : <ChevronsUp aria-hidden="true" className="size-4" />}
+                      </span>
                     )}
-                    role="img"
-                  >
-                    {duplicatePriceStatus === "cheaper"
-                      ? <ChevronsDown aria-hidden="true" className="size-4" />
-                      : <ChevronsUp aria-hidden="true" className="size-4" />}
+                    {duplicateCount > 0 ? getObjectCountLabel(duplicateCount) : "—"}
                   </span>
-                )}
-              </div>
+                </Link>
+              ) : "—"}
             </TableCell>}
             {!hiddenColumns.has("savedAt") && <TableCell className="tabular-nums" column="savedAt" role="body" type="text" width={176}>
               {formatPublishedAt(listing.createdAt)}
