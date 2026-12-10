@@ -9,6 +9,10 @@ type RangeInputProps = Omit<InputNumberProps, "appearance" | "className" | "disa
 type InputNumberRangeProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   /** Controls the shared field background. */
   appearance?: InputNumberRangeAppearance
+  focusBorder?: "default" | "transparent"
+  focusShadow?: "none" | "soft"
+  /** White surface with a transparent border on hover. Opt-in for custom scenes. */
+  hoverAppearance?: "default" | "white"
   /** Makes both values unavailable. */
   disabled?: boolean
   /** Shows the error treatment on the shared field outline. */
@@ -55,6 +59,9 @@ function InputNumberRange({
   disabled = false,
   endInputProps,
   error = false,
+  focusBorder = "default",
+  focusShadow = "none",
+  hoverAppearance = "default",
   separator = "–",
   size = "md",
   startInputProps,
@@ -75,14 +82,21 @@ function InputNumberRange({
       {...props}
       aria-disabled={disabled || undefined}
       className={cn(
-        "flex w-full items-stretch overflow-hidden border [border-width:var(--rh-sizing-common-input-shape-border-width)] transition-colors duration-150",
+        "flex w-full items-stretch overflow-hidden border [border-width:var(--rh-sizing-common-input-shape-border-width)] transition-[background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
         appearance === "neutral" ? "bg-[var(--rh-theme-fill-input-neutral)]" : "bg-[var(--rh-theme-surface-bg)]",
         sizeClasses[size],
         groupStateClasses({ appearance, disabled, error, state: resolvedState }),
+        focusBorder === "transparent" && resolvedState === "focused" && !error && "border-transparent",
+        hoverAppearance === "white" && resolvedState === "hovered" && !disabled && !error && "border-transparent bg-[var(--rh-palette-neutral-white)]",
         disabled && "cursor-not-allowed bg-[var(--rh-theme-surface-bg)] text-[color:var(--rh-theme-text-neutral-disabled)]",
         className,
       )}
-      style={{ borderRadius: "var(--rh-sizing-common-input-shape-border-radius)" }}
+      style={{
+        borderRadius: "var(--rh-sizing-common-input-shape-border-radius)",
+        boxShadow: focusShadow === "soft" && resolvedState === "focused" && !disabled
+          ? "0 2px 8px color-mix(in srgb, var(--rh-palette-blue-grey-700) 12%, transparent)"
+          : undefined,
+      }}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false)
         props.onBlurCapture?.(event)
