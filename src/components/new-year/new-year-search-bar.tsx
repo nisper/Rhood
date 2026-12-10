@@ -83,10 +83,12 @@ function NewYearSearchControls({ values, updateValues, onPropertyTypeChange, ope
         )}
       >
       {editor ? <>
-        <NewYearFilterButton layout="content" aria-label={`Назад к фильтрам: ${editorLabels[editor]}`} icon={<ArrowLeft aria-hidden="true" />} onClick={closeEditor}>
-          <span id={editorTitleId}>{editorLabels[editor]}</span>
-        </NewYearFilterButton>
-        <div className="flex min-w-0 flex-1 items-center justify-center gap-[var(--rh-sizing-base-module-0-5)] px-[var(--rh-sizing-base-module-1)]">
+        <NewYearFilterButton layout="icon" aria-label="Назад к фильтрам" icon={<ArrowLeft aria-hidden="true" />} onClick={closeEditor} />
+        <span id={editorTitleId} className="rh-typography-button shrink-0 px-[var(--rh-sizing-base-module-1)] text-[var(--rh-theme-text-neutral-primary)]">{editorLabels[editor]}</span>
+        <div className={cn(
+          "flex min-w-0 flex-1 items-center justify-center gap-[var(--rh-sizing-base-module-0-5)] pl-[var(--rh-sizing-base-module-1)]",
+          editor !== "propertyType" && "pr-[var(--rh-sizing-base-module-1)]",
+        )}>
           {editor === "propertyType" && propertyTypeOptions.map((propertyType) => (
             <NewYearFilterButton key={propertyType} appearance="chip" expanded={values.propertyType === propertyType} aria-pressed={values.propertyType === propertyType} onClick={() => {
               updateValues({ propertyType });
