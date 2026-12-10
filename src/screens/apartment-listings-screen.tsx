@@ -15,7 +15,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { CornerBanner } from "@/components/ui/corner-banner";
-import { ObjectFilter, type ObjectFilterValues } from "@/components/ui/object-filter";
+import { ObjectFilter, type ObjectFilterValues, type ObjectFilterProps } from "@/components/ui/object-filter";
 import { Chip } from "@/components/ui/chip";
 import { Footer } from "@/components/ui/footer";
 import { IconButton } from "@/components/ui/icon-button";
@@ -1420,8 +1420,10 @@ function ListingsCardGrid({
 export function ApartmentListingsScreen({
   view = "base",
   renderHeader,
+  filterComponent: FilterComponent = ObjectFilter,
 }: {
   view?: "base" | "my" | "archive";
+  filterComponent?: React.ComponentType<ObjectFilterProps>;
   renderHeader?: (content: { title: React.ReactNode; filters: React.ReactNode; navigation: React.ReactNode }) => React.ReactNode;
 }) {
   const isMyListings = view === "my";
@@ -1607,14 +1609,14 @@ export function ApartmentListingsScreen({
                     showFiltersButton={false}
                   />
                 ) : (
-                  <ObjectFilter
+                  <FilterComponent
                     className={renderHeader ? "pt-0" : "mt-6 pt-0"}
                     contentWidth={renderHeader ? "none" : "container"}
                     filters={basePropertyType === "Квартиры"
                       ? ["propertyType", "roominess", "area", "price"]
                       : ["propertyType", "area", "price"]}
                     surface={renderHeader ? "transparent" : "default"}
-                    controlsAppearance={renderHeader ? "contrast" : "default"}
+                    controlsAppearance={renderHeader ? "ghost" : "default"}
                     controlsSize={renderHeader ? "lg" : "sm"}
                     groupedControls={Boolean(renderHeader)}
                     showSelectedFilters={false}

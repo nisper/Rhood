@@ -13,6 +13,7 @@ type ButtonAppearance =
   | "ghost"
   | "destructive"
   | "contrast"
+  | "glass"
   | "inherit"
 
 type ButtonSize = "lg" | "md" | "sm" | "xsm"
@@ -150,6 +151,11 @@ const appearanceClasses: Record<
     disabled:
       "bg-[var(--rh-theme-fill-contrast-disabled)] text-[var(--rh-theme-text-neutral-contrast-disabled)]",
   },
+  glass: {
+    default: "bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast)_60%,transparent)] text-[var(--rh-theme-text-neutral-primary-static)]",
+    hover: "bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast)_80%,transparent)] text-[var(--rh-theme-text-neutral-primary-static)]",
+    disabled: "bg-[var(--rh-theme-fill-contrast-disabled)] text-[var(--rh-theme-text-neutral-contrast-disabled)]",
+  },
   inherit: {
     default: "bg-transparent text-inherit",
     hover: "bg-current/8 text-inherit",
@@ -168,6 +174,7 @@ const appearanceHoverClasses: Record<ButtonAppearance, string> = {
     "hover:bg-[var(--rh-theme-fill-error-light-hover)] hover:text-[var(--rh-theme-text-error)]",
   contrast:
     "hover:bg-[var(--rh-theme-fill-neutral-dark)] hover:text-[var(--rh-theme-text-neutral-primary-contrast)]",
+  glass: "hover:bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast)_80%,transparent)] hover:text-[var(--rh-theme-text-neutral-primary-static)]",
   inherit: "hover:bg-current/8 hover:text-inherit",
 }
 
@@ -181,6 +188,8 @@ const counterToneClasses: Record<ButtonAppearance, string> = {
   destructive:
     "bg-[var(--rh-theme-fill-contrast-static)] text-[var(--rh-theme-text-error)]",
   contrast:
+    "bg-[var(--rh-theme-fill-neutral-dark)] text-[var(--rh-theme-text-neutral-primary-contrast)]",
+  glass:
     "bg-[var(--rh-theme-fill-neutral-dark)] text-[var(--rh-theme-text-neutral-primary-contrast)]",
   inherit:
     "bg-current text-[var(--rh-theme-fill-contrast-static)]",
@@ -200,6 +209,7 @@ function resolveAppearance(
     variant === "ghost" ||
     variant === "destructive" ||
     variant === "contrast" ||
+    variant === "glass" ||
     variant === "inherit"
   ) {
     return variant
@@ -276,6 +286,7 @@ function Button({
     <Comp
       className={cn(
         "inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[var(--rh-sizing-common-input-shape-border-radius)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--rh-theme-text-neutral-focus)] disabled:pointer-events-none disabled:cursor-not-allowed",
+        resolvedAppearance === "glass" && "[backdrop-filter:blur(12px)] [-webkit-backdrop-filter:blur(12px)]",
         shape === "square" && "rounded-none",
         typographyClasses[resolvedSize],
         sizeClasses[resolvedSize],

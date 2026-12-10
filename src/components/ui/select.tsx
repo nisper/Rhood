@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 type SelectSize = "lg" | "md" | "sm"
 type SelectContent = "text" | "chips"
-type SelectAppearance = "default" | "ghost" | "neutral" | "contrast"
+type SelectAppearance = "default" | "ghost" | "neutral" | "contrast" | "glass"
 type SelectState = "default" | "hovered" | "focused"
 
 type SelectProps = Omit<React.ComponentProps<"div">, "content"> & {
@@ -84,6 +84,12 @@ function getSurfaceClasses({
 
   if (state === "focused") {
     return "border border-[color:var(--rh-theme-border-focus)] [border-width:var(--rh-sizing-common-input-shape-focused-border-width)] bg-[var(--rh-theme-fill-neutral)] text-[var(--rh-theme-text-neutral-primary)]"
+  }
+
+  if (appearance === "glass") {
+    return state === "hovered"
+      ? "bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast)_80%,transparent)] text-[var(--rh-theme-text-neutral-primary-static)]"
+      : "bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast)_60%,transparent)] text-[var(--rh-theme-text-neutral-primary-static)]"
   }
 
   if (appearance === "contrast") {
@@ -252,6 +258,7 @@ function Select({
         <div
           className={cn(
             "relative flex w-fit max-w-full items-center rounded-[var(--rh-sizing-common-input-shape-border-radius)] transition-colors duration-150",
+            appearance === "glass" && "[backdrop-filter:blur(12px)] [-webkit-backdrop-filter:blur(12px)]",
             shape === "square" && "rounded-none",
             size === "lg" ? "gap-[var(--rh-sizing-common-input-gap-lg)]" : "gap-[var(--rh-sizing-common-input-gap-md)]",
             fullWidth && "w-full",
@@ -261,6 +268,8 @@ function Select({
             disabled ? "cursor-not-allowed" : "cursor-pointer",
             !disabled && !error && resolvedState === "default" && (appearance === "neutral"
               ? "hover:border-[color:var(--rh-theme-border-hover)] hover:bg-[var(--rh-theme-surface-bg)]"
+              : appearance === "glass"
+                ? "hover:bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast)_80%,transparent)]"
               : appearance === "contrast"
                 ? "hover:bg-[var(--rh-theme-fill-contrast-hover)]"
                 : "hover:bg-[var(--rh-theme-fill-neutral-hover)]"),

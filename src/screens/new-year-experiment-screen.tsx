@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { NewYearSearchBar } from "@/components/new-year/new-year-search-bar";
 
 import { ApartmentListingsScreen } from "@/screens/apartment-listings-screen";
 
 function renderWinterHeader({ title, filters, navigation }: { title: ReactNode; filters: ReactNode; navigation: ReactNode }) {
   return (
+    <>
     <section className="relative isolate w-full min-w-0 pb-4">
       <img
         alt=""
@@ -12,24 +14,37 @@ function renderWinterHeader({ title, filters, navigation }: { title: ReactNode; 
       />
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28"
+        style={{
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          maskImage: "linear-gradient(to bottom, black 50%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 50%, transparent 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
         className="absolute inset-0 -z-10"
         style={{
           background: "linear-gradient(180deg, color-mix(in srgb, var(--rh-palette-blue-grey-700) 75%, transparent), color-mix(in srgb, var(--rh-palette-blue-grey-700) 30%, transparent) 20%, transparent 45%), linear-gradient(0deg, color-mix(in srgb, var(--rh-palette-blue-grey-700) 60%, transparent), color-mix(in srgb, var(--rh-palette-blue-grey-700) 15%, transparent) 35%, transparent 65%)",
         }}
       />
-      <div className="relative z-10">{navigation}</div>
+      <div className="relative z-10 py-[var(--rh-sizing-base-module-1-5)]">{navigation}</div>
       <div className="rhood-layout-container">
-        <div className="flex min-h-72 flex-col items-center justify-center gap-6 py-6">
-          <div className="text-[var(--rh-theme-text-neutral-primary-contrast)]">{title}</div>
+        <div className="flex flex-col items-center pb-[var(--rh-sizing-base-module-5)] pt-[var(--rh-sizing-base-module-1)]">
           <div className="relative w-full min-w-0 text-[var(--rh-theme-text-neutral-primary)]">
             {filters}
           </div>
         </div>
       </div>
     </section>
+    <div className="bg-[var(--rh-theme-surface-bg)] px-[var(--rh-sizing-layout-edge-to-edge-wrapper)] pb-[var(--rh-sizing-base-module-3)] pt-[var(--rh-sizing-base-module-4)] text-[var(--rh-theme-text-neutral-primary)]">
+      {title}
+    </div>
+    </>
   );
 }
 
 export function NewYearExperimentScreen() {
-  return <ApartmentListingsScreen renderHeader={renderWinterHeader} />;
+  return <ApartmentListingsScreen renderHeader={renderWinterHeader} filterComponent={NewYearSearchBar} />;
 }
