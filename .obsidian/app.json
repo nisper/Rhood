@@ -1,7 +1,7 @@
 {
   "promptDelete": false,
   "settingsPopoutWindow": false,
-  "showInlineTitle": false,
-  "readableLineLength": false,
-  "showLineNumber": true
+  "showInlineTitle": true,
+  "readableLineLength": true,
+  "showLineNumber": false
 }
