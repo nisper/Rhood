@@ -128,9 +128,12 @@ function NewYearSearchControls({ values, updateValues, onPropertyTypeChange, ope
         {isFilterModified && <NewYearFilterButton layout="icon" icon={<X aria-hidden="true" />} aria-label="Очистить фильтры" onClick={resetFilters} />}
       </>}
       </div>
-    {hasSearchParameters && (!isMobile || !editor) && (
-      <div className="new-year-search-save new-year-search-surface absolute left-1/2 top-[calc(100%+var(--rh-sizing-base-module-0-5))] mt-[var(--rh-sizing-base-module-0-5)] -translate-x-1/2 rounded-full p-[var(--rh-sizing-base-module-0-25)]">
-        <NewYearFilterButton layout="content" icon={<Search aria-hidden="true" />} disabled={!canSaveSearch} onClick={saveSearch}>
+    {(!isMobile || !editor) && (
+      <div
+        data-visible={hasSearchParameters || undefined}
+        className="new-year-search-save absolute isolate left-1/2 top-[calc(100%+var(--rh-sizing-base-module-0-5))] mt-[var(--rh-sizing-base-module-0-5)] -translate-x-1/2 rounded-full p-[var(--rh-sizing-base-module-0-25)]"
+      >
+        <NewYearFilterButton layout="content" icon={<Search aria-hidden="true" />} disabled={!canSaveSearch} inert={!hasSearchParameters} onClick={saveSearch}>
           Сохранить поиск
         </NewYearFilterButton>
       </div>
