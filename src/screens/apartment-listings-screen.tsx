@@ -1641,6 +1641,7 @@ export function ApartmentListingsScreen({
   const navigation = (
     <MainHeader
       appearance={renderHeader ? "overlay" : "default"}
+      resp={renderHeader && isMobile ? "mob" : "desk"}
       contentWidth="container"
       logoHref="/Rhood/"
       navItems={getNavItems(view)}

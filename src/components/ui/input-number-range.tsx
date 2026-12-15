@@ -9,6 +9,7 @@ type RangeInputProps = Omit<InputNumberProps, "appearance" | "className" | "disa
 type InputNumberRangeProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   /** Controls the shared field background. */
   appearance?: InputNumberRangeAppearance
+  orientation?: "inline" | "stacked"
   focusBorder?: "default" | "transparent"
   focusShadow?: "none" | "soft"
   /** White surface with a transparent border on hover. Opt-in for custom scenes. */
@@ -59,6 +60,7 @@ function InputNumberRange({
   disabled = false,
   endInputProps,
   error = false,
+  orientation = "inline",
   focusBorder = "default",
   focusShadow = "none",
   hoverAppearance = "default",
@@ -84,7 +86,7 @@ function InputNumberRange({
       className={cn(
         "flex w-full items-stretch overflow-hidden border [border-width:var(--rh-sizing-common-input-shape-border-width)] transition-[background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
         appearance === "neutral" ? "bg-[var(--rh-theme-fill-input-neutral)]" : "bg-[var(--rh-theme-surface-bg)]",
-        sizeClasses[size],
+        orientation === "stacked" ? "grid grid-cols-[minmax(0,1fr)_auto]" : sizeClasses[size],
         groupStateClasses({ appearance, disabled, error, state: resolvedState }),
         focusBorder === "transparent" && resolvedState === "focused" && !error && "border-transparent",
         hoverAppearance === "white" && resolvedState === "hovered" && !disabled && !error && "border-transparent bg-[var(--rh-palette-neutral-white)]",
@@ -92,6 +94,7 @@ function InputNumberRange({
         className,
       )}
       style={{
+        gridTemplateRows: orientation === "stacked" ? `repeat(2, ${size === "lg" ? "calc(var(--rh-sizing-typography-line-height-md) + var(--rh-sizing-common-input-py-lg) * 2 + var(--rh-sizing-common-input-shape-border-width) * 2)" : size === "md" ? "calc(var(--spacing) * 10)" : "calc(var(--spacing) * 9)"})` : undefined,
         borderRadius: "var(--rh-sizing-common-input-shape-border-radius)",
         boxShadow: focusShadow === "soft" && resolvedState === "focused" && !disabled
           ? "0 2px 8px color-mix(in srgb, var(--rh-palette-blue-grey-700) 12%, transparent)"
@@ -117,6 +120,7 @@ function InputNumberRange({
     >
       <InputNumber
         {...startProps}
+        className={orientation === "stacked" ? "col-start-1 row-start-1" : undefined}
         aria-label={startProps["aria-label"] ?? "Начальное значение"}
         bare
         disabled={disabled}
@@ -128,11 +132,12 @@ function InputNumberRange({
         startText={undefined}
         state="default"
       />
-      <span aria-hidden="true" className="shrink-0 self-center text-base leading-6 text-[color:var(--parser-text-neutral-secondary)]">
+      {orientation === "inline" && <span aria-hidden="true" className="shrink-0 self-center text-base leading-6 text-[color:var(--parser-text-neutral-secondary)]">
         {separator}
-      </span>
+      </span>}
       <InputNumber
         {...endProps}
+        className={orientation === "stacked" ? "col-start-1 row-start-2" : undefined}
         aria-label={endProps["aria-label"] ?? "Конечное значение"}
         bare
         disabled={disabled}
@@ -149,6 +154,7 @@ function InputNumberRange({
           aria-hidden="true"
           className={cn(
             "flex shrink-0 items-center text-[color:var(--rh-theme-text-neutral-primary)]",
+            orientation === "stacked" && "col-start-2 row-start-1 row-span-2",
             size === "lg"
               ? "pr-[var(--rh-sizing-common-input-px-lg)] text-[length:var(--rh-sizing-typography-font-size-md)] leading-[var(--rh-sizing-typography-line-height-md)]"
               : size === "md"

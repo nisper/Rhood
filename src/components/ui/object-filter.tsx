@@ -53,6 +53,9 @@ type ObjectFilterControlsContext = {
   values: ObjectFilterValues
   updateValues: (patch: Partial<ObjectFilterValues>) => void
   onPropertyTypeChange?: (value: string) => void
+  saveSearch: () => void
+  canSaveSearch: boolean
+  hasSearchParameters: boolean
   openFilters: () => void
   resetFilters: () => void
   isFilterModified: boolean
@@ -171,6 +174,7 @@ function ObjectFilter({
   const resetFilters = React.useCallback(() => {
     const next = createDefaultFilterValues(initialPropertyType.current)
     setValues(next)
+    setModalValues(createDefaultFilterModalValues())
     onValuesChange?.(next)
     onPropertyTypeChange?.(initialPropertyType.current)
   }, [onPropertyTypeChange, onValuesChange])
@@ -382,18 +386,8 @@ function ObjectFilter({
     selectedFilters.push({ key: "price", label: formatPriceValue(values.priceStart, values.priceEnd), onRemove: () => updateValues({ priceStart: "", priceEnd: "" }) })
   }
 
-  return (
-    <section
-      className={cn(
-        "relative w-full overflow-visible pt-4",
-        surface === "default" && "bg-[var(--rh-theme-surface-bg)]",
-        className,
-      )}
-      onChange={(event) => {
-        onChange?.(event)
-      }}
-      {...props}
-    >
+  const content = (
+    <>
       {renderControls ? renderControls({
         values,
         updateValues,
@@ -405,6 +399,9 @@ function ObjectFilter({
         },
         resetFilters,
         isFilterModified,
+        saveSearch: () => openSaveDialog(),
+        canSaveSearch: savedFilters.length < 10,
+        hasSearchParameters: isFilterModified || values.propertyType !== initialPropertyType.current || JSON.stringify(modalValues) !== JSON.stringify(createDefaultFilterModalValues()),
       }) : (
       <div
         className={cn(
@@ -683,6 +680,22 @@ function ObjectFilter({
           title="Удалить сохранённый фильтр?"
         />
       )}
+    </>
+  )
+
+  if (renderControls) return content
+
+  return (
+    <section
+      className={cn(
+        "relative w-full overflow-visible pt-4",
+        surface === "default" && "bg-[var(--rh-theme-surface-bg)]",
+        className,
+      )}
+      onChange={onChange}
+      {...props}
+    >
+      {content}
     </section>
   )
 }

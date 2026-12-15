@@ -19,6 +19,21 @@ import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useMenuOpen } from "@/hooks/use-menu-open";
 import { SavedFilterCard } from "@/components/ui/saved-filter-card";
 
+function subscribeMobileFilter(onChange: () => void) {
+  const media = window.matchMedia("(max-width: 767px)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function useMobileFilter() {
+  return React.useSyncExternalStore(subscribeMobileFilter, () => window.matchMedia("(max-width: 767px)").matches, () => false);
+}
+
+function FilterFormBlock(props: React.ComponentProps<typeof FormBlock>) {
+  const mobile = useMobileFilter();
+  return <FormBlock {...props} direction={mobile ? "column" : props.direction} labelWidth={mobile ? "100%" : props.labelWidth} />;
+}
+
 function ModalSelect({
   allowDeselect = true,
   defaultValue,
@@ -51,7 +66,7 @@ function ModalSelect({
 
   if (toggleOptions) {
     return (
-      <FormBlock controlSize="md" direction="row" label={label}>
+      <FilterFormBlock controlSize="md" direction="row" label={label}>
         <div className={cn("flex flex-wrap", multipleOptions ? "gap-[var(--rh-sizing-base-module-0-75)]" : "gap-1")}>
           {options.map((option) => (
             <ToggleChip
@@ -77,13 +92,13 @@ function ModalSelect({
             </ToggleChip>
           ))}
         </div>
-      </FormBlock>
+      </FilterFormBlock>
     );
   }
 
   return (
     <div ref={menuRef}>
-    <FormBlock controlSize="lg" direction="row" label={label}>
+    <FilterFormBlock controlSize="lg" direction="row" label={label}>
       <Select
         appearance="neutral"
         expanded={expanded}
@@ -118,7 +133,7 @@ function ModalSelect({
         onExpandedChange={setExpanded}
         value={resolvedValue}
       />
-    </FormBlock>
+    </FilterFormBlock>
     </div>
   );
 }
@@ -139,7 +154,7 @@ function ModalRangeField({
   onChange: (startValue: string, endValue: string) => void;
 }) {
   return (
-    <FormBlock direction="row" label={label}>
+    <FilterFormBlock direction="row" label={label}>
       <InputNumberRange
         appearance="neutral"
       endInputProps={{ groupThousands, onChange: (event) => onChange(startValue, event.target.value), placeholder: "до", value: endValue }}
@@ -147,7 +162,7 @@ function ModalRangeField({
       startInputProps={{ groupThousands, onChange: (event) => onChange(event.target.value, endValue), placeholder: "от", value: startValue }}
         unit={unit}
       />
-    </FormBlock>
+    </FilterFormBlock>
   );
 }
 
@@ -168,13 +183,13 @@ function FilterFields({
     <div>
       <FormSet gap="calc(var(--spacing) * 5)" labelWidth="200px">
         {searchName !== undefined && (
-          <FormBlock controlSize="lg" direction="row" label="Название поиска">
+          <FilterFormBlock controlSize="lg" direction="row" label="Название поиска">
             <Textfield appearance="neutral" aria-label="Название поиска" onChange={(event) => onSearchNameChange?.(event.target.value)} placeholder="Название поиска" size="lg" value={searchName} />
-          </FormBlock>
+          </FilterFormBlock>
         )}
-        <FormBlock controlSize="lg" direction="row" label="Расположение">
+        <FilterFormBlock controlSize="lg" direction="row" label="Расположение">
         <Textfield appearance="neutral" id="filter-location" onChange={(event) => update({ location: event.target.value })} placeholder="Введите расположение" size="lg" value={values.location} />
-        </FormBlock>
+        </FilterFormBlock>
         <ModalSelect
           label="Комнатность"
           options={["Студия", "1", "2", "3", "4+"]}
@@ -230,12 +245,12 @@ function FilterFields({
               onSelectedValuesChange={(status) => update({ status })}
             />
             <ModalRangeField endValue={values.publishedEnd} label="Опубликован" onChange={(publishedStart, publishedEnd) => update({ publishedStart, publishedEnd })} startValue={values.publishedStart} />
-            <FormBlock controlSize="lg" direction="row" label="Содержит слова в объявлении">
+            <FilterFormBlock controlSize="lg" direction="row" label="Содержит слова в объявлении">
               <Textarea appearance="neutral" id="filter-contains-words" onChange={(event) => update({ containsWords: event.target.value })} placeholder="Введите слова" size="lg" value={values.containsWords} />
-            </FormBlock>
-            <FormBlock controlSize="lg" direction="row" label="Исключить слова в объявлении">
+            </FilterFormBlock>
+            <FilterFormBlock controlSize="lg" direction="row" label="Исключить слова в объявлении">
               <Textarea appearance="neutral" id="filter-exclude-words" onChange={(event) => update({ excludeWords: event.target.value })} placeholder="Введите слова" size="lg" value={values.excludeWords} />
-            </FormBlock>
+            </FilterFormBlock>
             <ModalRangeField endValue={values.yearEnd} label="Год постройки" onChange={(yearStart, yearEnd) => update({ yearStart, yearEnd })} startValue={values.yearStart} />
             <ModalSelect
               label="Тип ремонта"
@@ -336,6 +351,7 @@ function FilterModal({
   onValuesChange,
   savedSearchesContent,
 }: FilterModalProps) {
+  const mobile = useMobileFilter();
   const [activeTab, setActiveTab] = React.useState<"filter" | "saved-searches">("filter");
   const [savedSearchesModalHeight, setSavedSearchesModalHeight] = React.useState<number>();
   const tabRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
@@ -434,7 +450,7 @@ function FilterModal({
                   tabIndex={selected ? 0 : -1}
                   type="button"
                 >
-                  <Tab indicator={false} label={tab.label} selected={selected} size="h4" />
+                  <Tab indicator={false} label={tab.label} selected={selected} size={mobile ? "b2" : "h4"} />
                 </button>
               );
             })}
