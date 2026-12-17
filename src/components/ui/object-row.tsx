@@ -260,11 +260,15 @@ function ObjectRow({
       )}
 
       {!hiddenColumns.has("status") && (
-        <TableCell column="status" custom role="body" compact type="chip" width={236}>
-          <Chip appearance="muted" className="self-start" color="neutral" icon={false} propDelete={false} size="sm">
-            {status}
-          </Chip>
-        </TableCell>
+        status === "Еще не звонили из Rhood" || status.startsWith("Последний звонок ") ? (
+          <TableCell className="text-[var(--rh-theme-text-neutral-primary)]" column="status" role="body" compact type="text" width={236}>{status}</TableCell>
+        ) : (
+          <TableCell column="status" custom role="body" compact type="chip" width={236}>
+            <Chip appearance="muted" className="self-start" color={status === "Не отвечает" ? "warning" : status === "Отказ" || status === "Другое АН" ? "error" : status === "Думает" || status === "В работе" ? "brand" : "neutral"} icon={false} propDelete={false} size="sm">
+              {status}
+            </Chip>
+          </TableCell>
+        )
       )}
       {showActions && (
         <TableCell column="actions" custom role="body" compact type="button" width={118}>
