@@ -56,6 +56,20 @@ function MainHeader({
   ...props
 }: MainHeaderProps) {
   const isMobile = resp === "mob";
+  const favoriteItem = navItems.find((item) => item.label === "Избранное");
+  const primaryNavItems = [
+    ...navItems.filter((item) => item.label === "Моя команда"),
+    ...navItems.filter((item) => item.label !== "Избранное" && item.label !== "Моя команда"),
+  ];
+  const avatarItems: MainHeaderNavItem[] = [
+    { label: "Профиль" },
+    { label: "Статистика" },
+    favoriteItem ?? { label: "Избранное" },
+  ];
+  function activateAvatarItem(item: MainHeaderNavItem) {
+    setIsAvatarMenuOpen(false);
+    if (item.href) window.location.href = item.href;
+  }
   const contentWidthClass =
     contentWidth === "container"
       ? "rhood-layout-container"
@@ -157,7 +171,7 @@ function MainHeader({
           )}
         >
           <TabBar className="h-full items-stretch border-b-0">
-            {navItems.map((item) => {
+            {primaryNavItems.map((item) => {
               const label = (
                 <span className="inline-flex items-center gap-1">
                   {item.label}
@@ -220,15 +234,18 @@ function MainHeader({
               className="absolute right-0 top-full z-20 mt-1"
               role="menu"
             >
-              {["Профиль", "Статистика"].map((item) => (
+              {avatarItems.map((item) => (
                 <MenuItemSingleSelect
                   icon={false}
-                  key={item}
-                  onClick={() => setIsAvatarMenuOpen(false)}
+                  key={item.label}
+                  onClick={(event) => {
+                    item.onClick?.(event as unknown as React.MouseEvent<HTMLButtonElement>);
+                    activateAvatarItem(item);
+                  }}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
-                      setIsAvatarMenuOpen(false);
+                      activateAvatarItem(item);
                     }
                   }}
                   rightSlot={false}
@@ -237,7 +254,7 @@ function MainHeader({
                   selected={false}
                   tabIndex={0}
                 >
-                  {item}
+                  {item.label}
                 </MenuItemSingleSelect>
               ))}
               <MenuDivider className="w-full" />

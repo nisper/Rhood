@@ -92,6 +92,7 @@ function getNavItems(activeItem: "base" | "my" | "archive") {
       active: activeItem === "my",
       href: "?view=my-listings",
     },
+    { label: "Моя команда", href: "?view=mock-crew" },
     { label: "Подборки" },
     { label: "Избранное" },
     { label: "Расширение" },

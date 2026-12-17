@@ -69,7 +69,7 @@ function Textfield({
   const isFocusedPreview = state === "focused"
   const currentValue = isControlled ? value : uncontrolledValue
   const hasValue = `${currentValue ?? ""}`.length > 0
-  const showClearButton = clearButton && hasValue && !disabled && (isFocused || isFocusedPreview)
+  const showClearButton = clearButton && hasValue && !disabled
   const hasStartAdornment = Boolean(startAdornment)
   const backgroundClasses = appearance === "neutral"
     ? "bg-[var(--rh-theme-fill-input-neutral)]"

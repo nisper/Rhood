@@ -9,7 +9,7 @@ type SearchAppearance = NonNullable<React.ComponentProps<typeof Textfield>["appe
 
 type SearchProps = Omit<
   React.ComponentProps<typeof Textfield>,
-  "appearance" | "clearButton" | "startAdornment" | "type"
+  "appearance" | "startAdornment" | "type"
 >
   & { appearance?: SearchAppearance }
 

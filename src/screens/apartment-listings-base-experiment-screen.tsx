@@ -43,7 +43,7 @@ export function ApartmentListingsBaseExperimentScreen() {
     <div className="base-experiment">
       <MainHeader contentWidth="full" logoHref="/Rhood/" navItems={[
         { label: "Набор базы", active: true, href: "?view=apartment-listings-base-experiment" },
-        { label: "Мои объекты", href: "?view=my-listings" }, { label: "Подборки" }, { label: "Избранное" },
+        { label: "Мои объекты", href: "?view=my-listings" }, { label: "Моя команда", href: "?view=mock-crew" }, { label: "Подборки" }, { label: "Избранное" },
         { label: "Расширение" }, { label: "Архив", href: "?view=archive" },
       ]} />
       <div className="base-experiment-filters">

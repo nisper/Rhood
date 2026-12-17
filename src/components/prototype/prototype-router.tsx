@@ -2,6 +2,7 @@ import * as React from "react";
 import { Component, LayoutDashboard, LogIn } from "lucide-react";
 
 import { ComponentDocs } from "@/components/prototype/component-docs";
+import { MockCrewScreen } from "@/screens/mock-crew-screen";
 import { LoginScreen } from "@/screens/login-screen";
 import { NewYearExperimentScreen } from "@/screens/new-year-experiment-screen";
 import { ApartmentListingsExperimentScreen } from "@/screens/apartment-listings-experiment-screen";
@@ -46,6 +47,14 @@ const prototypeViews: PrototypeView[] = [
     homeLabel: "Набор базы",
     icon: LayoutDashboard,
     View: ApartmentListingsScreen,
+  },
+  {
+    category: "scene",
+    id: "mock-crew",
+    title: "Мок команда",
+    homeLabel: "Мок команда",
+    icon: LayoutDashboard,
+    View: MockCrewScreen,
   },
   {
     category: "experiment",
