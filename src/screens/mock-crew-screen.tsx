@@ -30,9 +30,9 @@ const endMonth = iso(new Date(today.getFullYear(), today.getMonth() + 1, 0));
 type TeamSortKey = "name" | "calls" | "selections" | "added" | "subscriptions";
 const teamColumns: { key: TeamSortKey; label: React.ReactNode }[] = [
   { key: "name", label: "Сотрудник" },
+  { key: "subscriptions", label: <>Подписки<br />на поиск</> },
   { key: "calls", label: "Звонки" },
   { key: "selections", label: "Подборки" },
-  { key: "subscriptions", label: <>Подписки<br />на поиск</> },
   { key: "added", label: <>Сохранили<br />в Космос</> },
 ];
 
@@ -101,9 +101,9 @@ export function MockCrewScreen() {
           <TableRow className="col-span-full grid grid-cols-subgrid">{teamColumns.map(({ key, label }) => <TableCell type="text" key={key} role="head" width={key === "name" ? "fill" : "content"} helpIcon={false} sort sortDirection={teamSort?.key === key ? teamSort.direction : undefined} aria-sort={teamSort?.key === key ? teamSort.direction === "asc" ? "ascending" : "descending" : "none"} tabIndex={0} onClick={() => sortTeam(key)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); sortTeam(key); } }}>{label}</TableCell>)}</TableRow>
           {sortedTeam.map((member) => <TableRow className="col-span-full grid grid-cols-subgrid" key={member.name}>
             <TableCell type="text" role="body" width="fill">{member.name}</TableCell>
+            <TableCell type="number" role="body" width="fill">{member.subscriptions}</TableCell>
             <TableCell type="number" role="body" width="fill">{member.calls}</TableCell>
             <TableCell type="number" role="body" width="fill">{member.selections}</TableCell>
-            <TableCell type="number" role="body" width="fill">{member.subscriptions}</TableCell>
             <TableCell type="number" role="body" width="fill">{member.added}</TableCell>
           </TableRow>)}
         </Table> : <>
