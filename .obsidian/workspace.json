@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "media/Новогодний вайб.md",
+                "file": "docs/product/features/Кабинет МОП.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Новогодний вайб"
+              "title": "Кабинет МОП"
             }
           }
         ]
@@ -191,6 +191,9 @@
   },
   "active": "a6989da1ee3bfdd4",
   "lastOpenFiles": [
+    "dist/assets/index-uhDn-Eid.css",
+    "dist/assets/index-GmUYF_ay.js",
+    "media/Новогодний вайб.md",
     "dist/assets/index-UTxUk7Bq.js",
     "dist/assets/index-HVpt3CHE.js",
     "dist/assets/index-DZVSjTJt.js",
@@ -200,14 +203,11 @@
     "dist/assets/index-BrjgrCyc.js",
     "dist/assets/index-vxdWf---.js",
     "dist/assets/index-Dl4UIOIA.css",
-    "dist/assets/index-DiS6QBgZ.js",
-    "dist/assets/index-DjRh_h2s.js",
     "docs/product/features/Кабинет МОП.md",
     "kabinet-mop.md",
     "media/Pasted 15-12-2026 at 15.47.48.png",
     "media/Pasted 15-12-2026 at 15.05.34.png",
     "media/Pasted 15-12-2026 at 14.58.03.png",
-    "media/Новогодний вайб.md",
     "media/Pasted 15-12-2026 at 14.49.01.png",
     "media/Pasted 15-12-2026 at 14.47.14.png",
     "media/Pasted 15-12-2026 at 14.46.38.png",

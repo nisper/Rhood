@@ -16,6 +16,7 @@ import { TableCell } from "@/components/ui/table-cell";
 import { TableRow } from "@/components/ui/table-row";
 
 type ObjectRowColumn =
+  | "selection"
   | "address"
   | "rooms"
   | "area"
@@ -156,7 +157,7 @@ function ObjectRow({
         onFocus={onHover}
         onMouseEnter={onHover}
       >
-      <TableCell
+      {!hiddenColumns.has("selection") && <TableCell
         column="selection"
         onClick={(event) => event.stopPropagation()}
         paddingX
@@ -165,9 +166,9 @@ function ObjectRow({
         compact
         type="checkbox"
         width={36}
-      />
+      />}
 
-      <TableCell
+      {!hiddenColumns.has("address") && <TableCell
         className="min-w-[300px]"
         column="address"
         helpIcon={indicator?.icon === "flame"}
@@ -201,7 +202,7 @@ function ObjectRow({
           </div>
           <p className={viewed ? "text-[var(--rh-theme-text-neutral-secondary)]" : "text-[var(--parser-text-neutral-primary)]"}>{address}</p>
         </div>
-      </TableCell>
+      </TableCell>}
 
       {!hiddenColumns.has("buyer") && (
         <TableCell column="buyer" custom role="body" compact type="number" width={BUYER_COLUMN_WIDTH}>

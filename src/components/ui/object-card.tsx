@@ -20,7 +20,7 @@ type ObjectCardProps = React.ComponentProps<"article"> & {
   footer?: React.ReactNode;
   onDetailsClick?: () => void;
   onCommentsClick?: () => void;
-  price?: string;
+  price?: number | string;
   pricePerM2?: string;
   details?: string;
   address?: string;
@@ -32,6 +32,18 @@ type ObjectCardProps = React.ComponentProps<"article"> & {
 };
 
 const showcaseImage = "/Rhood/assets/object-gallery-2.png";
+
+function formatCardPrice(price: number | string) {
+  const match = typeof price === "string" ? price.trim().match(/^([\d\s.,]+)\s*(млн)?\s*₽?$/u) : null;
+  if (typeof price === "string" && !match) return price;
+
+  const amount = typeof price === "number"
+    ? price
+    : Number(match![1].replace(/\s/g, "").replace(",", ".")) * (match![2] ? 1_000_000 : 1);
+  if (!Number.isFinite(amount)) return String(price);
+
+  return `${amount.toLocaleString("ru-RU", { maximumFractionDigits: 2 }).replace(/\u00a0/g, " ")} ₽`;
+}
 
 function renderTabularNumber(value: string) {
   const match = value.match(/^([\d][\d\s.,]*\d|[\d])(.*)$/u);
@@ -108,7 +120,7 @@ function ObjectCard({
       )}
 
       <div className="grid justify-start pt-2">
-        <PriceWithTrend price={price} />
+        <PriceWithTrend price={formatCardPrice(price)} />
         <p className="text-base leading-6">{renderTabularNumber(pricePerM2)}</p>
       </div>
 

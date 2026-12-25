@@ -3,7 +3,7 @@ import { SquareArrowOutUpRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-type LinkSize = "b1" | "b2"
+type LinkSize = "b1" | "b1m" | "b2" | "b2m"
 
 type LinkProps = React.ComponentPropsWithoutRef<"a"> & {
   asButton?: boolean
@@ -17,7 +17,9 @@ type LinkProps = React.ComponentPropsWithoutRef<"a"> & {
 
 const sizeClasses: Record<LinkSize, string> = {
   b1: "rh-typography-b1",
+  b1m: "rh-typography-b1m",
   b2: "rh-typography-b2",
+  b2m: "rh-typography-b2m",
 }
 
 /** Text link with optional leading and trailing icons. */

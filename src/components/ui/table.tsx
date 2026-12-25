@@ -34,6 +34,8 @@ type TableProps = React.ComponentProps<"div"> & {
   selection?: TableSelection
   /** Allows a sticky header to remain visible while the page scrolls. */
   stickyHeader?: boolean
+  /** Distance between the sticky header and the top of the viewport. */
+  stickyHeaderOffset?: React.CSSProperties["top"]
 }
 
 const TableSelectionContext = React.createContext<TableSelection | null>(null)
@@ -48,8 +50,10 @@ function useTableColumns() {
 }
 
 /** Container for header and body rows composed from TableCell instances. */
-function Table({ bordered = false, children, className, columns = [], minWidth, selection, stickyHeader = false, verticalBorders = false, style, ...props }: TableProps) {
+function Table({ bordered = false, children, className, columns = [], minWidth, selection, stickyHeader = false, stickyHeaderOffset = 0, verticalBorders = false, style, ...props }: TableProps) {
   const stickyHeaderContentRef = React.useRef<HTMLDivElement>(null)
+  const stickyHeaderRef = React.useRef<HTMLDivElement>(null)
+  const bodyScrollRef = React.useRef<HTMLDivElement>(null)
   const tableChildren = React.Children.toArray(children)
   const stickyHeaderContent = stickyHeader ? tableChildren[0] : null
   const bodyChildren = stickyHeader ? tableChildren.slice(1) : tableChildren
@@ -58,6 +62,33 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
       ? columns.reduce((total, column) => total + column.minWidth!, bordered ? 2 : 0)
       : undefined
   )
+
+  React.useLayoutEffect(() => {
+    const header = stickyHeaderRef.current
+    const body = bodyScrollRef.current
+    if (!stickyHeader || !header || !body) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const bodyRect = body.getBoundingClientRect()
+      const inset = Math.min(bodyRect.height, Math.max(0, header.getBoundingClientRect().top - bodyRect.top))
+      body.style.clipPath = inset > 0 ? `inset(${inset}px 0 0 0)` : ""
+    }
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    const observer = new ResizeObserver(schedule)
+    observer.observe(header)
+    observer.observe(body)
+    window.addEventListener("scroll", schedule, true)
+    window.addEventListener("resize", schedule)
+    update()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", schedule, true)
+      window.removeEventListener("resize", schedule)
+      window.cancelAnimationFrame(frame)
+      body.style.removeProperty("clip-path")
+    }
+  }, [stickyHeader, stickyHeaderOffset])
 
   return (
     <TableSelectionContext.Provider value={selection ?? null}>
@@ -72,9 +103,11 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
           >
             {stickyHeaderContent && (
               <div
+                ref={stickyHeaderRef}
                 className={cn(
-                  "sticky top-0 z-20 overflow-x-clip bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast-static)_75%,transparent)] backdrop-blur-[12px]",
+                  "sticky z-20 overflow-x-clip bg-[color-mix(in_srgb,var(--rh-theme-fill-contrast-static)_75%,transparent)] backdrop-blur-[12px]",
                 )}
+                style={{ top: stickyHeaderOffset }}
               >
                 <div
                   ref={stickyHeaderContentRef}
@@ -90,6 +123,7 @@ function Table({ bordered = false, children, className, columns = [], minWidth, 
               </div>
             )}
             <div
+              ref={bodyScrollRef}
               className="w-full overflow-x-auto"
               onScroll={(event) => {
                 if (stickyHeaderContentRef.current) {

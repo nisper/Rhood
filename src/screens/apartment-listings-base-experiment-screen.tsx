@@ -16,7 +16,6 @@ const photos = ["object-gallery-2.png", "object-gallery-3.png", "object-gallery-
 const sources: Record<string, string> = { AVITO: "Авито", CIAN: "Циан", DOMCLICK: "Домклик", YANDEX: "Яндекс Недвижимость" };
 const datasets = { "Квартиры": flatListings, "Дома": houseListings, "Участки": landListings };
 type Listing = (typeof flatListings)[number] | (typeof houseListings)[number] | (typeof landListings)[number];
-const rubles = (value: number) => value >= 1_000_000 ? `${Number((value / 1_000_000).toFixed(2)).toLocaleString("ru-RU")} млн ₽` : `${value.toLocaleString("ru-RU")} ₽`;
 
 export function ApartmentListingsBaseExperimentScreen() {
   const [propertyType, setPropertyType] = React.useState<keyof typeof datasets>("Квартиры");
@@ -58,7 +57,7 @@ export function ApartmentListingsBaseExperimentScreen() {
             {visible.map((listing, index) => (
               <ObjectCard key={listing.id} image={`/Rhood/assets/${photos[index % photos.length]}`} imageAlt={listing.address}
                 address={listing.address} details={listing.type === "LAND" ? `Участок, ${listing.area} сот.` : `${listing.roomCount === 0 ? "Ст." : `${listing.roomCount ?? ""} ком.`}, ${listing.area} м², этаж ${listing.floor}/${listing.floorCount}`}
-                price={rubles(Number(listing.price))} pricePerM2={`${Math.round(Number(listing.price) / listing.area).toLocaleString("ru-RU")} ₽/${listing.type === "LAND" ? "сот." : "м²"}`}
+                price={Number(listing.price)} pricePerM2={`${Math.round(Number(listing.price) / listing.area).toLocaleString("ru-RU")} ₽/${listing.type === "LAND" ? "сот." : "м²"}`}
                 source={sources[listing.domain]} author={listing.clientName ?? "Частное лицо"}
                 publishedAt={new Date(listing.publishedAt).toLocaleDateString("ru-RU")}
                 sourceHref={listing.url ?? undefined} subway={false} notForClient={false}
